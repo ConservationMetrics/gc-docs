@@ -31,8 +31,6 @@ To contribute to the documentation, you can edit the files in the `docs` directo
 
 Store **all documentation images** in `static/img/` and reference them with absolute paths like `/img/...` (for example: `/img/guides/guide-local-contexts/local-contexts.webp`).
 
-**Why:** Docusaurus builds docs for every enabled locale (e.g. `/` and `/pt`). Relative `./images/...` links in translated MDX resolve inside the locale’s `i18n/<locale>/...` tree and can break the build when the image isn’t duplicated there. Using `/img/...` keeps assets shared across locales and prevents missing-image build failures.
-
 ### Contribution Process
 
 **External Contributors**: Unless you are a Conservation Metrics Inc. (CMI) team member, all contributions must be submitted as a pull request for review.
@@ -42,48 +40,6 @@ Store **all documentation images** in `static/img/` and reference them with abso
 ### Contribution Standards
 
 Not everything in this repository needs to be perfect or polished. Our documentation is meant to be a living resource — something we can build on iteratively to meet partner needs in the moment, with plenty of opportunity for future refinement and improvement.
-
-## Translation
-
-:::info
-
-🚧 Under construction
-
-This process is largely being designed.
-We want this process to be as seamless as possible, with targeted and thoughtful human intervention only where necessary, and with as much machine support as possible. At this stage, however, we have not yet developed a process that fully addresses this.
-
-In the meantime, we will be doing this process manually.
-
-:::
-
-We follow the [Docusaurus i18n documentation](https://docusaurus.io/docs/i18n/introduction) for all translation workflows.
-
-**Adding a new language:**
-
-1. Add the new locale to `docusaurus.config.ts`
-2. Run `pnpm write-translations --locale <locale>` to generate localizable JSON files
-3. Translate the content in the `i18n/<locale>/` directory
-
-**Translating existing content:**
-
-1. Edit the JSON files in `i18n/<locale>/` for UI strings
-2. Edit the Markdown files in `docs/` using the localized path (e.g., `docs/pt/` for Portuguese)
-
-In order to test your translations, you need to do the following:
-
-1. First, you need to do `pnpm run build`. That will generate both the default (English) in / and the Portuguese version in /pt.
-2. To test it, you run `pnpm run serve`. This will serve what was just built.
-
-If you want to test your translations, you need to run `pnpm run start --locale pt`. This will start the live server with the Portuguese translations.
-
-Content is translated per [plugin](https://docusaurus.io/docs/api/plugins). You will find the translated content for this repository in the following directories:
-
-- content from the `docs` directory is in `./i18n/<iso_code>/docusaurus-plugin-content-docs/current/`.
-- content from `whatsnew` folder is in `./i18n/<iso_code>/docusaurus-plugin-content-blog/`.
-
-> ![NOTE]
->
-> Any translations committed to the `main` branch will be built and deployed to Github Pages, i.e. the docs.guardianconnector.net website.
 
 ## Coding Style
 

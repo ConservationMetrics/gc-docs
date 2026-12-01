@@ -128,7 +128,7 @@ done
 pnpm build
 ```
 
-The build must succeed for `en` and `pt`, and both locale outputs must be generated. Fix broken links and missing images. Report unrelated pre-existing warnings separately instead of "fixing" them.
+The build must succeed. Fix broken links and missing images. Report unrelated pre-existing warnings separately instead of "fixing" them.
 
 ## Step 7 — Final report
 
@@ -142,7 +142,7 @@ The build must succeed for `en` and `pt`, and both locale outputs must be genera
 - Never invent features, numbers, or UI labels.
 - Never publish roadmap or speculation.
 - Never use absolute self-links to the docs site for internal pages.
-- Only touch the new post and verified image assets. Do not reformat other files, edit `i18n/`, or commit.
+- Only touch the new post and verified image assets. Do not reformat other files or commit.
 - If agenda and transcript disagree on a count or name, state the specific one and note the uncertainty to the user rather than guessing.
 
 ## Definition of done
@@ -151,5 +151,5 @@ The build must succeed for `en` and `pt`, and both locale outputs must be genera
 - Every agenda item is either covered or deliberately dropped, with a reason.
 - All internal links are root-relative and resolve to files under `docs/`.
 - Every referenced image exists in `static/img/whatsnew/`.
-- `pnpm exec prettier --check whats-new/<file>.md` passes, the absolute-link grep is clean, and `pnpm build` succeeds for both locales.
+- `pnpm exec prettier --check whats-new/<file>.md` passes, the absolute-link grep is clean, and `pnpm build` succeeds.
 - A timecode-indexed screenshot table is delivered even when no image files were supplied.

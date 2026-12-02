@@ -27,4 +27,4 @@ The same pattern applies to other Scripts Hub connectors (ODK, Global Forest Wat
 
 - [GBIF guide](/guides/biodiversity/guide-gbif/) — discovering and importing public biodiversity records
 - [iNaturalist guide](/guides/biodiversity/guide-inaturalist/) — project observations and the **iNaturalist: Fetch Observations** script
-- [From KoboToolbox to Superset](/reference/common-workflows/from-kobotoolbox-to-superset/) and [From CoMapeo to Explorer](/reference/common-workflows/from-comapeo-to-explorer/) — full end-to-end examples of the same schedule → warehouse → visualization pattern
+- [From KoboToolbox to Superset](/reference/common-workflows/from-kobotoolbox-to-superset/) and [From Survey123 to Superset](/reference/common-workflows/from-survey123-to-superset/) and [From CoMapeo to Explorer](/reference/common-workflows/from-comapeo-to-explorer/) — full end-to-end examples of the same schedule → warehouse → visualization pattern

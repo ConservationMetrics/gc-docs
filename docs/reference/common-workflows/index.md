@@ -14,6 +14,7 @@ Reference information for common tasks that involve Guardian Connector and relat
 ### Getting data in
 
 - [Bring KoboToolbox survey data into Superset](/reference/common-workflows/from-kobotoolbox-to-superset/)
+- [Bring Survey123 data into Superset](/reference/common-workflows/from-survey123-to-superset/)
 - [Bring CoMapeo observations into Explorer](/reference/common-workflows/from-comapeo-to-explorer/)
 - [Import data from third-party platforms](/reference/common-workflows/getting-data-in/import-from-third-party-platforms/) (GBIF, iNaturalist, ArcGIS, and more)
 

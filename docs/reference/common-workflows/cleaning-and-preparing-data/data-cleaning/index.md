@@ -122,7 +122,7 @@ Record identity can be:
 - a composite key, such as site + observation date + observer, or plot + species + visit;
 - absent, which is fine for creating or appending data but not for merging or syncing it.
 
-The Dataset Importer asks you to choose one to three identity columns when you use Merge or Sync. See [Choose identity columns](/reference/gc-toolkit/gc-scripts-hub/dataset-importer/#choose-identity-columns) for the mechanics. From a cleaning perspective:
+The Dataset Importer asks you to choose one to three identity columns when you use Merge or Sync. See the [GC Dataset Importer](/reference/gc-toolkit/gc-scripts-hub/dataset-importer/) for the mechanics. From a cleaning perspective:
 
 - choose columns that are stable across exports and present in both the upload and the target table;
 - a composite key is fine when no single column is unique — for example site + date + observer;
@@ -142,7 +142,7 @@ These recipes change the query, not the data. See [Helpful SQL Queries](/referen
 
 ## 3. Upload the cleaned data
 
-Use the [GC Dataset Importer](/reference/gc-toolkit/gc-scripts-hub/dataset-importer/) to upload the cleaned file. Its [import goals](/reference/gc-toolkit/gc-scripts-hub/dataset-importer/#import-goals) section covers the step-by-step behavior; the important decision here is which goal fits the cleaning job.
+Use the [GC Dataset Importer](/reference/gc-toolkit/gc-scripts-hub/dataset-importer/) to upload the cleaned file. Its step-by-step import walkthrough covers the behavior; the important decision here is which goal fits the cleaning job.
 
 For most in-place cleaning, **Merge** is the safer choice: it updates matching rows and leaves everything else alone.
 
@@ -154,7 +154,7 @@ For most in-place cleaning, **Merge** is the safer choice: it updates matching r
 | **Sync** | Update matching rows and **delete rows not in the upload** — only for a complete, authoritative file |
 
 :::warning Sync is destructive
-Sync deletes every unmatched row in the entire table, including rows added by other sources. Use it only when the upload is the complete authoritative set. See [Merging and syncing](/reference/gc-toolkit/gc-scripts-hub/dataset-importer/#merging-and-syncing) for the full behavior. For routine cleaning of a connector-managed table, use **Create** to make a separate derived dataset instead.
+Sync deletes every unmatched row in the entire table, including rows added by other sources. Use it only when the upload is the complete authoritative set. See the [GC Dataset Importer](/reference/gc-toolkit/gc-scripts-hub/dataset-importer/) for the full behavior. For routine cleaning of a connector-managed table, use **Create** to make a separate derived dataset instead.
 :::
 
 :::tip Keep the original intact
@@ -167,7 +167,7 @@ If you only remember one thing: **a re-upload does not delete rows unless you ch
 
 ### Review before you confirm
 
-The importer previews the changes before writing: rows deleted, updated, and added; columns added; unchanged records; and the final record count. Read it, especially before a Sync. See [Safe preview and permanent changes](/reference/gc-toolkit/gc-scripts-hub/dataset-importer/#preview-and-permanent-changes).
+The importer previews the changes before writing: rows deleted, updated, and added; columns added; unchanged records; and the final record count. Read it, especially before a Sync. See [Step 5. Review and finalize](/reference/gc-toolkit/gc-scripts-hub/dataset-importer/#5-review-and-finalize).
 
 There is no Replace goal, and no import removes columns from an existing table. If you need a true replacement — old columns gone, new structure in place — create a new dataset.
 

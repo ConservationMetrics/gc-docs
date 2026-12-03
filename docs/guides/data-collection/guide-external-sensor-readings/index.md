@@ -26,7 +26,7 @@ _Figure 1: A good verification photo. The full screen is legible in one frame: d
 
 ## Designing the form in KoboToolbox
 
-Build one KoboToolbox form per monitoring protocol (for example, "Water Quality — ProDSS Reading"). Keep units **fixed in the question label** — never ask the enumerator to type or choose a unit per reading.
+Build one KoboToolbox form per monitoring protocol (for example, "Water Quality — ProDSS Reading"). Keep units **fixed in the question label** — never ask the data collector to type or choose a unit per reading.
 
 ### 1. Recommended fields
 
@@ -102,8 +102,8 @@ water_body,other,Other
 Pilot the form with the actual meter in hand. Enter a deliberately wrong value (e.g. pH `60.9`) and confirm Kobo blocks it with your message before deploying. See [Survey Design Best Practices](/reference/core-integrations/kobotoolbox/survey-design) for more on constraints.
 :::
 
-:::note CoMapeo and Survey123
-The same constraints exist in the other tools: CoMapeo numeric/detail fields with min/max plus a required photo field, and Survey123 Connect XLSForm with `bind::type`, `constraint`, and `required`. If your team already uses one of those tools, keep it — the reading + photo discipline matters more than the app.
+:::note Use of data collection tools other than KoboToolbox
+The same constraints exist in many other data collection tools: For example, ODK and Survey123 have the same constraints (e.g. `bind::type`, `constraint`, and `required`) as KoboToolbox does, as they  all use XLSForm. CoMapeo has number fields and the ability to take a photo, but more limited validations. If your team already uses one of those tools, keep it — the reading + photo discipline matters more than the app.
 :::
 
 ## Field protocol: photographing the device display
@@ -112,7 +112,7 @@ A transcription is only as good as its photo. Train the team on this 30-second r
 
 1. **Stabilize the reading first.** Let the sonde settle, then freeze/hold the screen if the device supports it.
 2. **Fill the frame with the display.** The photo must show every value, every unit, the parameter mode, and the device's date/time in a single shot (as in Figure 1 above).
-3. **Kill the glare.** Tilt the meter or your body to move reflections and shadows off the screen. Wipe droplets off the screen cover. Retake if any digit is unreadable.
+3. **Remove the glare.** Tilt the meter or your body to move reflections and shadows off the screen. Wipe droplets off the screen cover. Retake if any digit is unreadable.
 4. **Check before leaving the site.** Zoom in on the phone preview: can you read `6.09` vs `60.9`, `FNU` vs `mg/L`, and the timestamp? If not, retake now — you cannot go back later.
 5. **One reading → one photo → one form.** Never reuse a photo across submissions, and never transcribe from memory after the fact.
 
@@ -122,7 +122,7 @@ The device clock in the photo is your backup timestamp: if Kobo's automatic time
 
 Errors get cheaper to fix the earlier you catch them. Check at all three stages:
 
-### Stage 1 — In KoboCollect, before upload (enumerator self-check)
+### Stage 1 — In KoboCollect, before upload (data collector self-check)
 
 - Kobo blocks out-of-range entries immediately via constraints. If it blocks you, **re-read the screen** — do not force the value by changing the form.
 - Open the photo thumbnail and compare each typed number digit-by-digit against the screen before tapping _Save_. Pay special attention to decimal points (`6.09` vs `60.9`) and similar-looking parameters (FNU vs TSS).

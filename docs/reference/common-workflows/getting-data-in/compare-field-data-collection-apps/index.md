@@ -8,24 +8,24 @@ tags: [itu-1, itu-3, opu, tsp]
 
 This page is for non-technical readers who need to choose an app to collect data in the field with a smartphone.
 
-We compare the five apps most often discussed with partners: CoMapeo, KoboToolbox, ODK, EpiCollect5, and Survey123 (Esri).
+Here, we compare the five apps most often discussed with our partners: CoMapeo, KoboToolbox, ODK, EpiCollect5, and Survey123 (Esri).
 
 > Guardian Connector can receive data from all five. Once the data arrives, you can see it on maps and dashboards and download it for long-term keeping.
 
-For details on CoMapeo and KoboToolbox in Guardian Connector, see [CoMapeo](/reference/core-integrations/comapeo/) and [KoboToolbox](/reference/core-integrations/kobotoolbox/). For how automatic imports work in general, see [GC Scripts Hub](/reference/gc-toolkit/gc-scripts-hub/).
+For details on CoMapeo and KoboToolbox in Guardian Connector, see [CoMapeo](/reference/core-integrations/comapeo/) and [KoboToolbox](/reference/core-integrations/kobotoolbox/). For information on how automatic imports work in Guardian Connector, see [GC Scripts Hub](/reference/gc-toolkit/gc-scripts-hub/).
 
 ## At a glance
 
 | Question | CoMapeo | KoboToolbox | ODK | EpiCollect5 | Survey123 |
 |---|---|---|---|---|---|
-| Works without internet? | Yes – fully, even team sharing | Yes – collect offline, send later | Yes – collect offline, send later | Yes – collect offline, send later | Yes – collect offline, send later |
+| Works without internet? | Yes – fully, even sharing data across devices | Yes – collect offline, send to server later | Yes – collect offline, send to server later | Yes – collect offline, send to server later | Yes – collect offline, send to server later |
 | When can the collector see and use it? | **Immediately** | **After sync** | **After sync** | **After sync** | **After sync** |
 | Can collect via web link (for example shared on WhatsApp)? | No – app install required | Yes | Yes | Yes | Yes |
-| Cost | Free | Free software, self-host possible. Free hosted plan within limits. Costs may vary. | Free software, self-host possible. Paid hosted plans. Costs may vary. | Free | Paid – needs an Esri account. No ongoing free plan. Costs may vary. |
-| Effort to keep running | Low | Low, unless self-hosted – then needs technical help | Low, unless self-hosted – then needs technical help | Low | Medium – needs Esri setup |
-| Where does the data live? | On community phones, shared by choice | On your own server if self-hosted, otherwise on hosted servers | On your own server if self-hosted, otherwise on hosted servers | On EpiCollect servers | On Esri servers |
+| Cost | Free, no server required (though optionally available) | Free software, self-hosted server possible (but difficult). Free hosted plan within limits. Costs may vary. | Free software, self-hosted server possible. Paid hosted plans. Costs may vary. | Free (see [terms](https://docs.epicollect.net/about/privacy-policy) | Paid – needs an Esri account. No ongoing free plan. Costs may vary. |
+| Effort to keep running | Low | Low, unless self-hosted – then needs technical help | Low, unless self-hosted – then needs technical help | Low | Low |
+| Where does the data live? | On community phones, shared by choice; optionally, on remote archive server | On your own server if self-hosted, otherwise on hosted servers | On your own server if self-hosted, otherwise on hosted servers | On EpiCollect servers | On Esri servers (or self-hosted Esri Enterprise surver) |
 | FAIR: can the data be reused later? | 🟢 | 🟢 | 🟢 | 🟡 – simple exports only | 🟡 – works best inside Esri |
-| CARE: does the community stay in control? | 🟢 | 🟡 – full control only if self-hosted | 🟡 – full control only if self-hosted | 🟡 – lives on external servers, no self-host | 🔴 – lives on commercial Esri servers, paid accounts needed |
+| CARE: does the community stay in control? | 🟢 | 🟡 – full control only if self-hosted | 🟡 – full control only if self-hosted | 🟡 – lives on external servers, no self-host | 🔴 – lives on commercial Esri servers, paid accounts needed (unless Esri Enterprise is used) |
 
 **What “Immediately” vs “After sync” means:**
 
@@ -65,7 +65,7 @@ Trade-off: forms stay basic, and there is no self-host option — data lives on 
 
 ### Survey123 (Esri)
 
-Only pick this if your organization already works in Esri / ArcGIS. Collection is solid offline and results land straight in your Esri maps and dashboards.
+Only pick this if your organization already works in Esri / ArcGIS. Data collection works well enough offline, and the application is integrated with ArcGIS Online so that the submissions can be explored live in your Esri maps and dashboards.
 
 It is paid, needs an Esri account for everyone managing data, and the data lives on Esri servers. Like the others above, Guardian Connector can still pull that data in for backup and other visualizations — see [GC Scripts Hub](/reference/gc-toolkit/gc-scripts-hub/).
 
@@ -75,7 +75,7 @@ By community-owned we mean: the community decides what to collect, in what langu
 
 Strongest to weakest:
 
-1. **CoMapeo – strongest.** No server needed. Data stays on local phones in a community database. Peer-to-peer sharing. Categories and offline maps can be fully local. Sharing to a central server is opt-in.
+1. **CoMapeo – strongest.** No server needed. Data stays on local phones in a community database. Peer-to-peer sharing. Categories and offline maps can be fully local. Sharing to a CoMapeo remote archive server is opt-in.
 2. **KoboToolbox and ODK – strong if self-hosted, otherwise depends on hosting.** Both are free software you can host yourself, so you choose where the server lives and who has access. Good for long-term community monitoring. If you use the hosted option, data sits on someone else's servers and counts toward monthly limits. Plan an exit / backup (Guardian Connector keeps a copy).
 3. **EpiCollect5 – easy but external.** Simplest to start and works on iPhone, but data sits on external servers with limited control.
 4. **Survey123 – weakest for community ownership.** Requires paid Esri accounts and lives inside the commercial Esri system. Choose it only if your organization already depends on ArcGIS.
@@ -114,13 +114,13 @@ Practical tip for all tools: agree *before* collecting where data will be stored
 
 ## Other tools you may already use
 
-Not compared in full here, but Guardian Connector can already import files from them:
+Not compared in full here, but Guardian Connector can already import data from them:
 
 * QField, Locus Map – GPS tracks and map packages
 * SMART – patrol data
 * CyberTracker – wildlife / patrol observations
 
-If you collect with one of these, you can still bring the file into Guardian Connector for storage and visualization.
+If you collect with one of these, you can still bring the data into Guardian Connector for storage and visualization.
 
 ## How to choose – three questions
 

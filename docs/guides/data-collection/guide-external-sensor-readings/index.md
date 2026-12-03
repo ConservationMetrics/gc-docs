@@ -48,7 +48,7 @@ Build one KoboToolbox form per monitoring protocol (for example, "Water Quality 
 
 Let Kobo capture the rest automatically: `start`, `end`, `today`, GPS (`geopoint`), and device ID. Do not add a manual "what is today's date?" question — the photo of the device clock plus Kobo's automatic timestamp gives you two independent times to compare (see [Survey Design Best Practices](/reference/core-integrations/kobotoolbox/survey-design)).
 
-### 2. Setting it up in the Form Builder
+### 2. Option A — Build it in the Form Builder
 
 For each numeric question:
 
@@ -59,48 +59,20 @@ For each numeric question:
 5. Put the unit in the **Label** (e.g. `Water temperature (°C) — read from ProDSS screen`), so nobody has to guess or convert.
 6. For `site_id` and `water_body_type`, use **Select One** with a fixed choice list.
 
-### 3. Equivalent XLSForm (for advanced users)
+### 3. Option B — Start from the XLSForm template
 
-If you edit the XLSForm directly, the same design looks like this. Or skip the copy-paste and download the ready-to-upload file:
+The fastest route is often to upload a ready-made form and adapt it, rather than building from scratch — this works well even if nobody on the team has written an XLSForm before.
 
 **[Download water_quality_prodss_reading.xlsx](/xlsform-templates/water_quality_prodss_reading.xlsx)**
 
-**survey** sheet — paste exactly as-is, starting with the `type` header row (no title or comment rows above it; Kobo reads row 1 as headers):
+1. Download the template above. It already contains every field from the table in step 1, with types, constraints, and the required photo question in place.
+2. In KoboToolbox, create a new project from it: **＋ New → Upload an XLSForm**, select the file, and open the draft it creates.
+3. Adapt it to the project: replace the three example sites with the real monitoring sites (edit the choices directly, or in the Form Builder under the `site_id` question), and adjust any range that the local protocol sets differently.
+4. **Preview**, then **Deploy**, and fetch the form in KoboCollect via **Get Blank Form**.
 
-```csv
-type,name,label,required,constraint,constraint_message
-select_one site_list,site_id,Monitoring site,yes,,
-select_one water_body,water_body_type,Water body type,yes,,
-decimal,temperature_c,Water temperature (°C) — from ProDSS screen,yes,. >= -5 and . <= 45,Temperature must be between -5 and 45 °C
-decimal,baro_mmhg,Barometric pressure (mmHg) — from ProDSS screen,yes,. >= 500 and . <= 800,Pressure must be between 500 and 800 mmHg
-decimal,do_percent,Dissolved oxygen (DO %) — from ProDSS screen,yes,. >= 0 and . <= 200,DO % must be between 0 and 200
-decimal,spc_us_cm,Specific conductance (µS/cm) — from ProDSS screen,yes,. >= 0,Conductance cannot be negative
-decimal,ph,pH — from ProDSS screen,yes,. >= 0 and . <= 14,pH must be between 0 and 14
-decimal,turbidity_fnu,Turbidity (FNU) — from ProDSS screen,yes,. >= 0,Turbidity cannot be negative
-decimal,tss_mg_l,Total suspended solids (mg/L) — from ProDSS screen,yes,. >= 0,TSS cannot be negative
-decimal,depth_m,Depth (m) — from ProDSS screen (negative allowed above datum),yes,. >= -1 and . <= 100,Depth must be between -1 and 100 m
-integer,reading_count,Replicate number,yes,. >= 1,Replicate number must be a whole number of 1 or more
-image,meter_photo,Photo of the meter display (must show values + units + date/time),yes,,
-text,notes,Notes (optional),no,,
-```
+### 4. Piloting the form
 
-**choices** sheet — every `select_one` type above needs a matching `list_name` here. Same rule: `list_name` headers must be row 1, no comment rows above.
-
-```csv
-list_name,name,label
-site_list,boca_maniqui,Boca Maniqui
-site_list,arroyo_negro,Arroyo Negro
-site_list,laguna_centro,Laguna Centro
-water_body,river,River
-water_body,lake,Lake
-water_body,stream,Stream
-water_body,well,Well
-water_body,other,Other
-```
-
-:::tip
-Pilot the form with the actual meter in hand. Enter a deliberately wrong value (e.g. pH `60.9`) and confirm Kobo blocks it with your message before deploying. See [Survey Design Best Practices](/reference/core-integrations/kobotoolbox/survey-design) for more on constraints.
-:::
+Before deploying for real collection, pilot the form with the actual meter in hand: enter a deliberately wrong value (e.g. pH `60.9`) and confirm Kobo blocks it with your validation message. Fix anything confusing, redeploy, and only then train the team on the final version. See [Survey Design Best Practices](/reference/core-integrations/kobotoolbox/survey-design) for more on constraints.
 
 :::note Use of data collection tools other than KoboToolbox
 The same constraints exist in many other data collection tools: For example, ODK and Survey123 have the same constraints (e.g. `bind::type`, `constraint`, and `required`) as KoboToolbox does, as they  all use XLSForm. CoMapeo has number fields and the ability to take a photo, but more limited validations. If your team already uses one of those tools, keep it — the reading + photo discipline matters more than the app.

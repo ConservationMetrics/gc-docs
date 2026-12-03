@@ -39,7 +39,7 @@ You only need to do this once per ArcGIS account — you won't have to repeat th
 
 1. **Choose which ArcGIS account Guardian Connector will use**
 
-   Ideally, use a dedicated service account (for example, `guardian-connector-puller`) rather than someone's personal account, and keep its credentials safe. You may not be able to create one — for example, if your ArcGIS organization restricts who can invite members — in which case use an existing account that already has access to the surveys.
+   Use an ArcGIS account that already has access to the surveys you want to sync, and keep its credentials safe.
 
    Be aware of what this choice implies: Guardian Connector authenticates as that account, so it can query everything that account can access — not just the single survey you link in Section 2. That is practical, since one setup can sync multiple surveys, but keep track of it for access auditing: note whose account is connected, share with it only the surveys you intend to sync, and rotate or revoke the stored credentials if that person changes roles or leaves.
 
@@ -78,13 +78,9 @@ This is done by creating a **Resource** within Windmill that stores the informat
 
 ### Data Collection workflow
 
-Do this once per Survey123 survey you want to sync.
+Do the following once per Survey123 survey you want to sync.
 
-1. **Create your Survey123 survey**
-
-   Follow Esri's Survey123 documentation to author and publish your survey. Publishing creates a hosted feature layer in ArcGIS Online that holds the submissions.
-
-2. **Find the feature layer URL**
+1. **Find the feature layer URL**
 
    In ArcGIS Online, go to **Content**, open the survey's feature layer (the item whose type is *Feature Layer*, not the form item itself), and copy the **URL** from the item details page — for example:
 
@@ -158,53 +154,14 @@ Access your Superset instance at:
 
 **<ParamLink template="https://superset.{alias}.guardianconnector.net/" paramName="alias" defaultValue="alias">https://superset.<ParamText paramName="alias" defaultValue="alias" />.guardianconnector.net/</ParamLink>**
 
-After logging in, you can create **Datasets**, **Charts**, and **Dashboards** using the `+` button on the top-right corner.
+After logging in, create a **Dataset** on your synced table (`Warehouse` database, `public` schema, your dataset / `db_table_name` from Windmill), then build **Charts** and a **Dashboard** from it and publish the dashboard for your team.
 
-### Create a Dataset
-
-1. Click the `+` button → **Data** → **Create dataset**
-2. Choose:
-   - **Database:** `Warehouse`
-   - **Schema:** `public`
-   - **Table:** the same name as your dataset / `db_table_name` in Windmill
-3. Superset will display the table columns so you can confirm your selection.
-4. If correct, click **CREATE DATASET AND CREATE CHART**.
-
-You’ll be redirected to the chart creation screen.
-
-### Create a Chart
-
-1. From the Superset homepage, click the `+` button → **Chart**.
-2. Choose a dataset (the one you just created).
-3. Select a chart type — for example, **Big Number**.
-4. Click **CREATE NEW CHART**.
-
-In the chart editor:
-
-- **Name:** Choose how the chart will appear in listings.
-- **Metric:** Defines what data the chart displays.
-  For a Big Number chart, use the `COUNT(*)` metric by dragging it from *Chart source* to *Metric* in the **DATA** section.
-
-You can further customize your chart in the **DATA** and **CUSTOMIZE** tabs.
-When done, click **CREATE CHART**, then **SAVE** in the top-right corner.
-
-### Create a Dashboard
-
-1. Click the `+` button → **Dashboard**.
-2. You’ll see an empty canvas where you can add charts and layout elements.
-3. Drag charts from the right pane into the dashboard canvas.
-4. Adjust their position and size as needed.
-5. Give your dashboard a name (top-left corner) and click **SAVE** (top-right).
-
-By default, the dashboard is saved as a **draft**.
-To publish it for your team:
-
-- Click the **Draft** label next to the title → it changes to **Published**.
-- The dashboard will now appear under **Dashboards** in your Superset instance.
+For step-by-step instructions, see the [official Apache Superset documentation](https://superset.apache.org/docs/intro/) and [Useful Superset Charts and Visualizations](/reference/gc-toolkit/superset/charts/).
 
 :::tip
 
-For more details on how to create charts and dashboards, you can refer to the [specific Superset documentation](/reference/gc-toolkit/superset/).
+The same synced table can also be visualized in [GC Explorer](/reference/gc-toolkit/gc-explorer/) as a map or gallery view — useful when the data has locations or photos. See [Create dashboards for stakeholders](/reference/common-workflows/sharing-and-presenting/dashboards-for-stakeholders/).
+
 :::
 
 ---

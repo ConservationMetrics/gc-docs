@@ -98,16 +98,17 @@ Use the first kind.
 
 These tools are showing up inside programs people already trust: email, documents, search, messaging, and the web browser itself. A familiar screen can start reading what you type after an update. Before you put sensitive information into a tool, look for an assistant on that screen.
 
-> [!NOTE] 
-> AI that shows up without you opening a chat
->
-> Using ChatGPT and Claude is by choice: you open them and you type. A growing set of assistants are already inside tools you opened for another reason, or they appear after an update.
-> 
-> - A Google search can place an AI overview above the ordinary results. The search itself is what you sent.
-> - The computer's own system can sit beside every window. Copilot on Windows is one example.
-> - A program you installed can add an assistant that reads the file or the call. Adobe Acrobat's AI Assistant does this with PDFs. Writing tools do it with the document on screen. As of November 2026, Google's Gemini and Zoom's meeting assistants still wait for you to turn them on. Check again after each update, because that default can change.
->
-> You were searching, reading, or meeting. If an assistant is on that screen, the text, the file, or the conversation can still go to that company's servers.
+:::note AI that shows up without you opening a chat
+
+Using ChatGPT and Claude is by choice: you open them and you type. A growing set of assistants are already inside tools you opened for another reason, or they appear after an update.
+ 
+- A Google search can place an AI overview above the ordinary results. The search itself is what you sent.
+- The computer's own system can sit beside every window. Copilot on Windows is one example.
+- A program you installed can add an assistant that reads the file or the call. Adobe Acrobat's AI Assistant does this with PDFs. Writing tools do it with the document on screen. As of November 2026, Google's Gemini and Zoom's meeting assistants still wait for you to turn them on. Check again after each update, because that default can change.
+
+You were searching, reading, or meeting. If an assistant is on that screen, the text, the file, or the conversation can still go to that company's servers.
+
+:::
 
 Sharing with another person can continue the trip. A file you send to a colleague, a funder, or a support contact may be pasted into their assistant, or summarized by an assistant their email offers automatically. Ask what will happen to it, the same way you would ask before handing over a paper copy.
 

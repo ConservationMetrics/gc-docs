@@ -153,54 +153,9 @@ Access your Superset instance at:
 
 **<ParamLink template="https://superset.{alias}.guardianconnector.net/" paramName="alias" defaultValue="alias">https://superset.<ParamText paramName="alias" defaultValue="alias" />.guardianconnector.net/</ParamLink>**
 
-After logging in, you can create **Datasets**, **Charts**, and **Dashboards** using the `+` button on the top-right corner.
+After logging in, create a **Dataset** on your synced table (`Warehouse` database, `public` schema, your `db_table_name` from Windmill), then build **Charts** and a **Dashboard** from it and publish the dashboard for your team.
 
-### Create a Dataset
-
-1. Click the `+` button → **Data** → **Create dataset**  
-2. Choose:
-   - **Database:** `Warehouse`  
-   - **Schema:** `public`  
-   - **Table:** the same name as your `db_table_name` in Windmill  
-3. Superset will display the table columns so you can confirm your selection.  
-4. If correct, click **CREATE DATASET AND CREATE CHART**.
-
-You’ll be redirected to the chart creation screen.
-
-### Create a Chart
-
-1. From the Superset homepage, click the `+` button → **Chart**.  
-2. Choose a dataset (the one you just created).  
-3. Select a chart type — for example, **Big Number**.  
-4. Click **CREATE NEW CHART**.
-
-In the chart editor:
-
-- **Name:** Choose how the chart will appear in listings.  
-- **Metric:** Defines what data the chart displays.  
-  For a Big Number chart, use the `COUNT(*)` metric by dragging it from *Chart source* to *Metric* in the **DATA** section.  
-
-You can further customize your chart in the **DATA** and **CUSTOMIZE** tabs.  
-When done, click **CREATE CHART**, then **SAVE** in the top-right corner.
-
-### Create a Dashboard
-
-1. Click the `+` button → **Dashboard**.  
-2. You’ll see an empty canvas where you can add charts and layout elements.  
-3. Drag charts from the right pane into the dashboard canvas.  
-4. Adjust their position and size as needed.  
-5. Give your dashboard a name (top-left corner) and click **SAVE** (top-right).
-
-By default, the dashboard is saved as a **draft**.  
-To publish it for your team:
-
-- Click the **Draft** label next to the title → it changes to **Published**.  
-- The dashboard will now appear under **Dashboards** in your Superset instance.
-
-:::tip
-
-For more details on how to create charts and dashboards, you can refer to the [specific Superset documentation](/reference/gc-toolkit/superset/).
-:::
+For step-by-step instructions, see the [official Apache Superset documentation](https://superset.apache.org/docs/intro/) and [Useful Superset Charts and Visualizations](/reference/gc-toolkit/superset/charts/).
 
 ---
 

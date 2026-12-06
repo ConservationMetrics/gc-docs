@@ -180,7 +180,7 @@ The Humanitarian OpenStreetMap Team and the Red Cross published a [Responsible A
 
 ## Additional concerns: using LLMs to vibe code applications
 
-LLMs can help you build a prototype or a custom app quickly. You may also find that contractors or technical support partners you work with are using LLMs to build apps for your organization. We at CMI also occasionally use LLMs to bootstrap custom data applications for partners. However, it’s important to protect sensitive information during development, have a developer review the code before connecting real data, and have a plan in place for who will maintain the app after launch or after a contract ends.
+LLMs can help you build a prototype or a custom app quickly. You may also find that contractors or technical support partners you work with are using LLMs to build apps for your organization. We at CMI also occasionally use LLMs to bootstrap custom data applications for partners. However, it’s important to protect sensitive information during development. A best practice is to have a developer review the app architecture before connecting real data, and have a plan in place for who will maintain the app after launch or after a contract ends.
 
 - **Use made-up data while building.** Keep community records, sensitive locations, and credentials out of prompts and any files the coding assistant can access. Make sure anyone building the app for you follows the same practice.
 - **Review the app before connecting real data.** Have a developer check who can see or change records and whether the app sends data to outside services. Any sharing should follow the protocols set by the community that governs the data.

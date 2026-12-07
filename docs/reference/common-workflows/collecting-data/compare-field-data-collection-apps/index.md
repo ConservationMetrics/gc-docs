@@ -6,57 +6,57 @@ tags: [itu-1, itu-2, itu-3, opu, tsp]
 
 # Compare field data collection smartphone apps
 
-This page is for non-technical readers who need to choose an app to collect data in the field with a smartphone.
+This page is for anyone who needs to choose an app to collect data in the field with a smartphone.
 
-Here, we compare the five apps most often discussed with our partners: CoMapeo, KoboToolbox, ODK, EpiCollect5, and Survey123 (Esri).
+Here, we (CMI) compare five apps that are often discussed with our partners: CoMapeo, KoboToolbox, ODK, EpiCollect5, and Survey123 (Esri).
 
 :::info
 
-Guardian Connector can receive data from all five. Once the data arrives, you can see it on maps and dashboards and download it for long-term keeping.
+Guardian Connector can import data from all five, and many others. Once the data is imported, you can set up map and dashboard views to explore the data in Guardian Connector (see **Monitoring & analysis section)**, and download it for usage elsewhere (see **Getting data out** section)
 
 :::
 
-For details on CoMapeo and KoboToolbox in Guardian Connector, see [CoMapeo](/reference/core-integrations/comapeo/) and [KoboToolbox](/reference/core-integrations/kobotoolbox/). For information on how automatic imports work in Guardian Connector, see [GC Scripts Hub](/reference/gc-toolkit/gc-scripts-hub/).
-
 ## At a glance
+
+Here are a set of questions to help you determine which tool is most fit-for-purpose for your needs.
 
 | Question | CoMapeo | KoboToolbox | ODK | EpiCollect5 | Survey123 |
 |---|---|---|---|---|---|
-| Works without internet? | Yes – fully, even sharing data across devices | Yes – collect offline, send to server later | Yes – collect offline, send to server later | Yes – collect offline, send to server later | Yes – collect offline, send to server later |
+| Does the app work without internet? | Yes – fully, even sharing data across devices | Yes – collect offline, send to server later | Yes – collect offline, send to server later | Yes – collect offline, send to server later | Yes – collect offline, send to server later |
 | When can the collector explore collected data? | **Immediately on device** | **After submission to server** | **After submission to server** | **After submission to server** | **After submission to server** |
 | Can collect via web link (for example shared on WhatsApp)? | No – app install required | Yes | Yes | Yes | Yes |
 | Cost | Free, no server required (though optionally available) | Free software, self-host possible (but difficult). Free hosted plan within limits. Costs may vary. | Free software, self-host possible. Paid hosted plans. Costs may vary. | Free | Paid – needs an Esri account. No ongoing free plan. Costs may vary. |
 | Effort to keep running | Low | Low | Low, unless self-hosted – then needs technical help | Low | Low |
-| Where does the data live? | On community phones, shared by choice; optionally, on remote archive server | On Kobo servers (self-host possible but rarely done) | On your own server if self-hosted, otherwise on hosted servers | On EpiCollect servers | On Esri servers (or self-hosted Esri Enterprise server) |
+| Where does the data live? | On community phones, shared by choice; optionally, on remote archive server | On Kobo server (self-host possible but rarely done) | On your own server if self-hosted, otherwise on hosted server by ODK | On EpiCollect server | On Esri server (or self-hosted Esri Enterprise server) |
 | FAIR: can the data be reused later? | 🟢 | 🟢 | 🟢 | 🟢 | 🟢 |
 | CARE: does the community stay in control? | 🟢 | 🟡 – lives on Kobo servers | 🟡 – full control only if self-hosted | 🟡 – lives on external servers, no self-host | 🔴 – lives on commercial Esri servers, paid accounts needed (unless Esri Enterprise is used) |
 
-Note on KoboToolbox self-hosting: while it is technically possible to self-host KoboToolbox, it is difficult and rarely done in practice. In what follows, we evaluate KoboToolbox as the hosted option on Kobo servers. ODK, by contrast, is designed to be practical to self-host.
+**Note on KoboToolbox self-hosting:** while it is technically possible to self-host KoboToolbox, it is difficult and rarely done in practice. In what follows, we evaluate KoboToolbox as the hosted option on Kobo servers. ODK, by contrast, is designed to be practical to self-host.
 
 **What “Immediately on device” vs “After submission to server” means:**
 
 * **Immediately on device (CoMapeo only):** the person who collected the photo, point, or track can open it, show it, and use it on their own phone right away, with no signal and no upload.
-* **After submission to server (all others):** forms are filled offline, but the data has to be submitted once internet is available. Only then does it appear on the server, map, or dashboard for others to use.
+* **After submission to server (all others):** forms are filled offline, but the data has to be submitted once internet is available, and until then, the user cannot easily open, show, or use the data on their phone. Presentation formats like maps and dashboards are available through the server.
 
 ## About each app
 
 ### CoMapeo
 
-Made for communities mapping their own territory. Simple icons in your own language, one tap for a photo, audio, or GPS point, plus walking tracks and offline maps. Everything stays on the phones until the community decides to share it, including phone-to-phone sharing with no internet.
+Made for communities mapping their own territory. Simple icons in their own language, one tap for a photo, audio, or GPS point, plus walking tracks and offline maps. Everything stays on the device until the community decides to share it, including device-to-device sharing with no internet.
 
-Android, iPhone, and desktop. No web link — everyone needs the app installed. An optional remote archive server can hold a central backup, which is how Guardian Connector connects to it. See [CoMapeo](/reference/core-integrations/comapeo/).
+Available on Android, iPhone, and desktop. (There is no version you can run in the browser.) An optional remote archive server can hold a central backup, which is how Guardian Connector connects to it. See [CoMapeo](/reference/core-integrations/comapeo/).
 
 ### KoboToolbox
 
 A good default when you need a questionnaire, from a short form to a robust survey that takes a long time to build. You build the form on the web with a visual form builder, collectors use the Android app or just open a link in the browser. That link is handy on WhatsApp when you cannot train everyone on an app. KoboToolbox's biggest strengths are that form builder and a [free hosted tier (up to monthly submission and around 1 GB storage limits)](https://www.kobotoolbox.org/pricing/).
 
-Self-hosting is technically possible but difficult and rarely done — most teams use Kobo servers. See [KoboToolbox](/reference/core-integrations/kobotoolbox/).
+Self-hosting is technically possible but difficult and rarely done. Most teams just use the free KoboToolbox server. See [KoboToolbox](/reference/core-integrations/kobotoolbox/).
 
 ### ODK
 
 KoboToolbox is a fork of ODK — ODK is the root. ODK can do anything Kobo can, and more. The salient differences are that ODK supports longitudinal follow-up through Entities (revisiting the same incident, household, or place over time) on top of everything else, and strong mapping support including offline maps.
 
-Android app plus web forms, plus the same WhatsApp link option. Free software that is practical to self-host if you have technical help; paid hosting exists if you do not want to run it yourself. Otherwise the data sits where you host it.
+Available on Android app plus web forms, plus the same WhatsApp link option. Free software that is practical to self-host if you have technical help; paid hosting exists if you do not want to run it yourself. Otherwise the data sits where you host it.
 
 ### EpiCollect5
 
@@ -66,9 +66,9 @@ Trade-off: the web builder covers basic branching but is not XLSForm, so the fol
 
 ### Survey123 (Esri)
 
-Only pick this if your organization already works in Esri / ArcGIS. Data collection works well enough offline, and the application is integrated with ArcGIS Online so that the submissions can be explored live in your Esri maps and dashboards.
+A good choice if your organization already works in Esri / ArcGIS. Data collection works offline, and the application is integrated with ArcGIS Online so that the submissions can be explored live in your Esri maps and dashboards.
 
-It is paid, needs an Esri account for everyone managing data, and the data lives on Esri servers unless you run Esri Enterprise yourself. Like the others above, Guardian Connector can still pull that data in for backup and other visualizations — see [GC Scripts Hub](/reference/gc-toolkit/gc-scripts-hub/).
+Its usage requires an Esri account unless you set the survey to public, and the data lives on Esri servers unless you run Esri Enterprise yourself. Like the others above, Guardian Connector can still pull that data in for backup and other visualizations — see [GC Scripts Hub](/reference/gc-toolkit/gc-scripts-hub/).
 
 ## Community-owned processes: which supports them most?
 
@@ -76,11 +76,11 @@ By community-owned we mean: the community decides what to collect, in what langu
 
 Strongest to weakest:
 
-1. **CoMapeo – strongest.** No server needed. Data stays on local phones in a community database. Peer-to-peer sharing. Categories and offline maps can be fully local. Sharing to a CoMapeo remote archive server is opt-in.
+1. **CoMapeo – strongest.** No server needed. Data stays on local devices. Peer-to-peer sharing. Categories and offline maps can be fully local. Sharing to a CoMapeo remote archive server is opt-in.
 2. **ODK self-hosted – strong if you have technical help.** You choose where the server lives and who has access. Good for long-term community monitoring, including follow-up over time through Entities.
-3. **KoboToolbox (hosted) – good starter.** Very low barrier, multilingual, generous free tier for nonprofits. Trade-off: data sits on Kobo servers and counts toward monthly limits. Plan an exit / backup (Guardian Connector keeps a copy).
-4. **EpiCollect5 – easy but external.** Simplest to start and works on iPhone, but data sits on external servers with limited control and simpler form logic.
-5. **Survey123 – weakest for community ownership in the default setup.** Requires paid Esri accounts and lives inside the commercial Esri system. Choose it only if your organization already depends on ArcGIS. Running Esri Enterprise yourself changes this picture, as does an explicit governance setup with an intermediary — see for example [how Cadasta approaches data sovereignty and governance on Esri](https://cadasta.org/data-sovereignty-governance/).
+3. **KoboToolbox (hosted) – good starter.** Very low barrier, multilingual, generous free tier for nonprofits. Trade-off: data is stored on KoboToolbox's server and counts toward monthly limits. Plan an exit / backup (Guardian Connector keeps a copy).
+4. **EpiCollect5 – easy but external.** Simplest to start and works on iPhone, but data is stored on EpiCollect's server with limited control and simpler form logic.
+5. **Survey123 – weakest for community ownership in the default setup.** Requires paid Esri accounts and lives inside the commercial Esri system. A good choice if your organization already depends on ArcGIS. Running Esri Enterprise yourself changes this picture, as does an explicit governance setup with an intermediary — see for example [how Cadasta approaches data sovereignty and governance on Esri](https://cadasta.org/data-sovereignty-governance/).
 
 ## FAIR and CARE – quick indicators
 
@@ -99,9 +99,9 @@ We use 🟢 good, 🟡 partly / depends, 🔴 limited.
 
 Practical tip for all tools: agree *before* collecting where data will be stored, who can see it, whether photos/voices/GPS of people need consent, and how results return to the community.
 
-## Other tools you may already use
+## Other tools
 
-Not compared in full here, but Guardian Connector can already import data from them:
+Not included in the comparison are, but you may have come across them:
 
 * QField, Locus Map – GPS tracks and map packages
 * SMART – patrol data

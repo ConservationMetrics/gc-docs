@@ -4,58 +4,65 @@ slug: /reference/common-workflows/compare-field-data-collection-apps
 tags: [itu-1, itu-2, itu-3, opu, tsp]
 ---
 
-# Compare field data collection smartphone apps
+# Compare field data collection apps
 
-This page is for anyone who needs to choose an app to collect data in the field with a smartphone.
+This page compares five commonly used tools for field data collection: **CoMapeo**, **KoboToolbox**, **ODK**, **Epicollect5**, and **ArcGIS Survey123**. It covers offline collection, how teams share and review data, hosting, access, and export options.
 
-Here, we (CMI) compare five apps that are often discussed with our partners: CoMapeo, KoboToolbox, ODK, EpiCollect5, and Survey123 (Esri).
+It is not meant to be a comprehensive survey of all available data collection applications, nor a breakdown of all of the criteria that may be used to evaluate them. The intent is simply to give a snapshot of some of the most commonly asked questions and considerations that come to bear when evaluating these applications for your use case. 
 
-:::info
+See [other field data collection tools](#other-field-data-collection-tools) for more options used by Indigenous community organizations and [additional resources](#additional-resources) for other comparisons.
 
-Guardian Connector can import data from all five. Once the data is imported, you can explore it on maps and dashboards and download it for long-term keeping.
+:::warning Content may become stale over time
+ This page was last updated in December 2026. App features and hosting options change. Check the official documentation before choosing a tool.
+ :::
 
-:::
+## How to read the comparison table
 
-## How to read this comparison
+### About self-hosting
 
-Choosing a field app is also a data-governance choice: where the data lives, who can see it, and whether it stays usable afterwards. Two widely used lenses frame this page:
+Self-hosting means your organization or its technical partner runs and maintains the server. CoMapeo can exchange data without a server and offers an optional remote archive. ArcGIS Survey123 can run with a self-managed ArcGIS Enterprise deployment.
 
-* **FAIR** — Findable, Accessible, Interoperable, Reusable. Asks whether data stays usable for maps, reports, and archives after collection, even when it is not public. See the [GO FAIR principles](https://www.go-fair.org/fair-principles/).
-* **CARE** — Collective Benefit, Authority to Control, Responsibility, Ethics. A people-centered complement to FAIR that asks whether the community stays in control of data about them. See [What are the CARE Principles?](/guides/data-sovereignty/guide-data-sovereignty-and-protocols/#what-are-the-care-principles-for-indigenous-data-governance) in our guide on [Data Sharing Protocols Grounded in Indigenous Data Sovereignty](/guides/data-sovereignty/guide-data-sovereignty-and-protocols/).
+Some of the servers mentioned below can be self-hosted, but it is difficult and so they are typically used through their hosted service. For these, they are indicated as "Server code is available" instead of "Yes."
 
-The 🟢🟡🔴 ratings in the table below apply these lenses to each app; the note at the end explains what sits behind each rating.
+### About being able to explore data together
 
-## At a glance
+All five apps let collectors review entries on their own devices, whether those are drafts, queued forms, and sent records. The table shows when the team can explore everyone’s entries together.
 
-| Question | CoMapeo | KoboToolbox | ODK | EpiCollect5 | Survey123 |
+- With CoMapeo, teammates can exchange observations and tracks directly between nearby devices without internet. After the exchange, each person can view the shared records on their device. See [how CoMapeo exchange works](https://docs.comapeo.app/docs/understanding-how-exchange-works/).
+
+- With KoboToolbox, ODK, Epicollect5, and Survey123, collectors can review entries on their own devices. For the standard survey workflow shown here, the rest of the team can view submissions after they reach the server and the team has access.
+
+### About FAIR and CARE
+
+Choosing a field app is also a data governance choice: where the data lives, who can see it, and whether it stays usable afterwards. The widely adopted FAIR and CARE principles help frame these questions.
+
+- **FAIR** stands for Findable, Accessible, Interoperable, and Reusable. In this comparison, export formats show how you can take records into other tools. For long-term reuse, also check whether you can keep field definitions, metadata, and attachments with the records. FAIR allows for authentication and permissions where needed. See the [GO FAIR principles](https://www.go-fair.org/fair-principles/).
+
+- **CARE** stands for Collective Benefit, Authority to Control, Responsibility, and Ethics. CARE asks who decides how Indigenous data is collected, accessed, and used, who benefits from its use, and what responsibilities go with it. Where data is hosted, who administers access, and what terms apply all affect how a community can exercise that authority. Check those settings and agreements against the community’s own protocols for sharing and reuse. See the [CARE Principles](https://www.gida-global.org/careprinciples) and our guide to [Data Sharing Protocols Grounded in Indigenous Data Sovereignty](/guides/data-sovereignty/guide-data-sovereignty-and-protocols/). Below, we primarily consider the "Authority to Control" principle.
+
+## Comparison table
+
+| Question | CoMapeo | KoboToolbox | ODK | Epicollect5 | ArcGIS Survey123 |
 |---|---|---|---|---|---|
-| Does the app work without internet? | Yes – fully, even sharing data across devices | Yes – collect offline, send to server later | Yes – collect offline, send to server later | Yes – collect offline, send to server later | Yes – collect offline, send to server later |
-| [When can the team explore everyone's data together?](#exploring-together) | Immediately, on devices, no internet | After submission to server | After submission to server | After submission to server | After submission to server |
-| Can collect via web link (for example shared on WhatsApp)? | No – app install required | Yes | Yes | Yes | Yes |
-| Server needed? | No – works without one (archive server optional) | Yes | Yes | Yes | Yes |
-| Free hosted option? | Not needed | Yes – Community plan | No | Yes – free service | No – trial only |
-| Self-hostable? | Yes – archive server | [Yes*](#self-hosting-note) | Yes | [Yes*](#self-hosting-note) | No |
-| Where does the data live? | On community phones, shared by choice; optionally, on remote archive server | On Kobo server | On your own server if self-hosted, otherwise on a hosted server | On EpiCollect server | On Esri server (or self-hosted Esri Enterprise server) |
-| FAIR: can the data be reused later? | 🟢 | 🟢 | 🟢 | 🟢 | 🟢 |
-| CARE: does the community stay in control? | 🟢 | 🟡 – lives on Kobo server | 🟡 – full control only if self-hosted | 🟡 – lives on EpiCollect server | 🔴 – lives on a commercial Esri server (unless Enterprise, or a governed setup like Cadasta's) |
+| **Can you collect data offline?** | Yes, in the app | Yes, in KoboCollect or a web form prepared for offline use | Yes, in ODK Collect or an Enketo form prepared for offline use | Yes, in the mobile app | Yes, in Survey123 Mobile or the field app after downloading the survey |
+| **[When can the team view shared records?](#about-being-able-to-explore-data-together)** | After devices exchange data, even offline | After submission to the server | After submission to the server | After submission to the server | After submission to the server |
+| **Can people submit through a web link?** | No, use the app | Yes | Yes | Yes, with sign-in | Yes |
+| **What kinds of media can you collect?** | Photos and audio on observations. [Comapeo Documentation](https://docs.comapeo.app/docs/editing-observations-and-tracks/) | Photos, audio, video, and file attachments. [KoboToolbox documentation](https://support.kobotoolbox.org/collecting_signatures.html) | Photos, audio, video, and signatures in ODK Collect. [ODK Docs](https://docs.getodk.org/collect-intro/?trk=article-ssr-frontend-pulse_little-text-block\&utm_source=chatgpt.com) | Photos, audio, and video. [Epicollect5 User Guide](https://docs.epicollect.net/formbuilder/input-types) | Photos, audio, and file attachments. Supported file types vary by app. [ArcGIS Survey123 documentation](https://doc.esri.com/en/arcgis-survey123/latest/create/main/xlsformmedia.html) |
+| **Can you customize surveys?** | Yes. Customize observation categories, icons, labels, and questions for each category. But limited skip logic or validations. [awana.digital](https://awana.digital/comapeo) | Yes. Use the visual Formbuilder or XLSForm for features such as skip logic, validation, and repeat groups. [KoboToolbox form design](https://support.kobotoolbox.org/form_design.html) | Yes. XLSForm supports conditional questions, calculations, validation, and repeat groups. [docs.getodk.org](https://docs.getodk.org/web-forms-intro/) | Yes. The browser form builder supports conditional jumps, validation, and repeatable subforms called branches. [docs.epicollect.net](https://docs.epicollect.net/formbuilder/add-inputs) | Yes. Use the web designer for basic forms or Survey123 Connect and XLSForm for more advanced logic and repeats. [doc.esri.com](https://doc.esri.com/en/arcgis-survey123/latest/get-started/installsurvey123.html) |
+| **How easy is it to learn?** | Collectors choose a category and record an observation. Designing a custom category set takes more setup. [awana.digital](https://awana.digital/comapeo) | Collectors can open a web link. The visual Formbuilder is a simpler starting point for authors than XLSForm. [KoboToolbox form design](https://support.kobotoolbox.org/form_design.html) | Collectors fill in a prepared form. Form authors need to learn XLSForm, and someone needs to administer Central. [docs.getodk.org](https://docs.getodk.org/getting-started/) | A drag-and-drop builder helps authors get started. Linked forms and branches take more planning. [docs.epicollect.net](https://docs.epicollect.net/formbuilder/add-inputs) | Collectors can use a web form or an app. Authors starting with simple surveys can use the web designer. Advanced forms and sharing require more ArcGIS setup. [doc.esri.com](https://doc.esri.com/en/arcgis-survey123/latest/capture/main/capture-data-overview.html) |
+| **Can you monitor the same site, incident, or other record over time?** | You can edit an observation or collect separate observations at the same place. Linking visits into a history requires a separate workflow. [Comapeo Documentation](https://docs.comapeo.app/docs/editing-observations-and-tracks/) | Yes. Use dynamic data attachments to look up an existing record from a separate follow-up form. [KoboToolbox documentation](https://support.kobotoolbox.org/dynamic_data_attachment_formbuilder.html) | Yes. ODK Entities lets follow-up forms select and update a persistent record while keeping visits as separate submissions. [docs.getodk.org](https://docs.getodk.org/central-entities/) | Yes. Add child entries or branches to an existing record, such as one entry per site visit. [Epicollect5 User Guide](https://docs.epicollect.net/mobile-application/download-entries) | Yes. The field app’s Inbox can load existing records for updates. Configure related repeat records to keep separate visits. [ArcGIS Survey123 documentation](https://doc.esri.com/en/arcgis-survey123/latest/create/connect/prepareforediting.html) |
+| **Is a server required?** | No, a remote archive is optional | Yes | Yes | Yes | Yes |
+| **Is there a free hosted option?** | A server is optional | Yes, [Community Plan](https://support.kobotoolbox.org/creating_account.html) for eligible nonprofit users, with limits | ODK Cloud is paid | Yes | Free trial available |
+| **Can you self-host?** | Yes, the optional remote archive | [Server code is available](#about-self-hosting) | Yes, with ODK Central | [Server code is available](#about-self-hosting) | Yes, with ArcGIS Enterprise |
+| **Where is the data stored?** | On participating devices and in the remote archive if configured | On a KoboToolbox server or your own deployment | On ODK Cloud or another ODK Central deployment | On the Epicollect5 service or your own deployment | In ArcGIS Online or ArcGIS Enterprise |
+| **How can you protect sensitive records?** | Keep records on participating devices, control which devices join, and enable the mobile app passcode. [docs.comapeo.app](https://docs.comapeo.app/docs/understanding-how-exchange-works/) | Restrict submission access with project permissions. KoboCollect also supports form encryption that requires a private key to decrypt submissions. [KoboToolbox documentation](https://support.kobotoolbox.org/encrypting_forms.html) | Restrict access with Central project roles and optionally encrypt submissions. Encryption limits how some exports and integrations can access the data. [ODK Docs](https://docs.getodk.org/central-encryption/) | Use a private project with authorized members. Private media requires authentication, and device-level encryption can protect local copies. [Epicollect5 User Guide](https://docs.epicollect.net/web-application/set-project-details) | Restrict who can submit and who can view results separately. Check the sharing settings on the underlying feature layer or view. [ArcGIS Survey123 documentation](https://doc.esri.com/en/arcgis-survey123/latest/analyze/sharesurveyresults.html) |
+| **FAIR: What formats can you export?** | [GeoJSON or ZIP with media](https://docs.comapeo.app/docs/understanding-comapeo-s-core-concepts-and-functions/) | [XLSX, CSV, GeoJSON, or KML](https://support.kobotoolbox.org/data_analysis.html), among others | [CSV ZIP](https://docs.getodk.org/central-submissions/), with options for repeat tables and attachments | [CSV or JSON](https://docs.epicollect.net/web-application/downloading-data). Media can be retrieved separately | [CSV, Excel, KML, shapefile, or file geodatabase](https://doc.esri.com/en/arcgis-survey123/latest/get-started/faqanalyzeresults.html) |
+| **CARE: Who decides who can access collected records?** | Project coordinators invite members to exchange records | Project owners or authorized collaborators grant access to submissions | Central project managers or server administrators grant project access | Project managers control membership in private projects. Public projects allow broader access | Survey owners or authorized ArcGIS administrators manage sharing of survey results |
+| **CARE: Can the community keep data on devices or servers it controls?** | Yes, on community devices, with an optional community-run archive | Server code is available for a community-run deployment | Yes, by self-hosting ODK Central | Server code is available for a community-run deployment | Yes, with a community-managed ArcGIS Enterprise deployment |
 
-### Self-hosting KoboToolbox and EpiCollect5 {#self-hosting-note}
+:::info For Guardian Connector users
 
-:::important
-
-Both are open source and technically self-hostable, but it is difficult and rarely done in practice — almost everyone uses their free hosted services. In what follows, both are evaluated as hosted options. ODK, by contrast, is designed to be practical to self-host.
-
-:::
-
-### When can the team explore everyone's data together? {#exploring-together}
-
-:::info
-
-Every app below lets the collector review their own entries on the device before sending — drafts, queued forms, and (where enabled) sent records. The difference is the *shared* dataset.
-
-**Immediately, on devices, no internet (CoMapeo only):** the collector can open, show, and use the photo, point, or track right away — including sharing device-to-device with the team. See [how Awana Digital describes CoMapeo](https://comapeo.app/post/introducing-comapeo-abare).
-
-**After submission to server (all others):** forms are filled and checked offline (for example, ODK Collect can show your own filled forms on a [map](https://docs.getodk.org/collect-form-map/), EpiCollect5 lists entries for on-device viewing and editing, Survey123 keeps Drafts, Outbox, and Sent folders), but the data must be submitted once online before the team can explore it together.
+Guardian Connector can sync data from all five tools. Once imported, you can explore the data on maps and dashboards or download it for long-term storage.
 
 :::
 
@@ -63,53 +70,47 @@ Every app below lets the collector review their own entries on the device before
 
 ### CoMapeo
 
-Made for communities mapping their own territory: simple icons in your own language, one tap for a photo, audio, or GPS point, plus walking tracks and offline maps. Everything stays on the device until the community decides to share it, including device-to-device sharing with no internet.
+CoMapeo is designed for communities mapping and monitoring their territories. On a phone, collectors can record GPS observations with photos or audio, walk tracks, and work with offline maps. Project coordinators can set up categories with icons and labels that fit the team’s work.
 
-Available on Android, iPhone, and desktop. An optional remote archive server can hold a central backup, which is how Guardian Connector connects to it. See [CoMapeo](/reference/core-integrations/comapeo/).
+CoMapeo runs on Android, iPhone, and desktop. Team members can exchange records directly between devices without internet. An optional remote archive keeps a shared copy and provides a way to connect the project to Guardian Connector. See the [CoMapeo documentation](https://docs.comapeo.app/) and [Guardian Connector integration](/reference/core-integrations/comapeo/).
 
 ### KoboToolbox
 
-A hosted survey platform widely used in humanitarian and community work. It grew out of the ODK ecosystem and shares the same XLSForm form standard. Its strengths are an easy visual form builder, free hosted plans within limits, and built-in tables and charts for a first look at results.
+KoboToolbox is a survey platform used in humanitarian and community work. You can build a questionnaire in the browser or upload an XLSForm spreadsheet. After submissions come in, you can review them in built-in tables and charts or download the data for analysis.
 
-Collectors use the Android app or open a link in the browser — handy on WhatsApp where installing and training on an app is impractical. Self-hosting is technically possible but difficult and rarely done; most teams use the Kobo server. See [KoboToolbox](/reference/core-integrations/kobotoolbox/).
+Collectors can use KoboCollect on Android or open a web form from a shared link. Both support offline collection with preparation. Eligible nonprofit users can use the hosted Community Plan within its limits, and organizations can also self-host. See the [KoboToolbox documentation](https://support.kobotoolbox.org/data-offline.html) and [Guardian Connector integration](/reference/core-integrations/kobotoolbox/).
 
 ### ODK
 
-ODK is an open-source platform for field data collection: a mobile app (ODK Collect) plus a server (ODK Central) that stores forms and submissions. Forms use the XLSForm standard, which supports complex logic, repeat groups, background location, and longitudinal follow-up through Entities (revisiting the same incident, household, or place over time).
+ODK is an open-source survey platform. Forms use XLSForm, which supports conditional questions, calculations, and repeat groups. ODK Entities lets teams revisit the same household, site, or other record across multiple surveys, which is useful when a project needs to track change over time.
 
-Available on Android plus web forms, and forms can be shared as a web link, for example on WhatsApp. Self-hostable; paid hosting, including ODK Cloud, exists for teams that prefer not to run a server.
+Collectors can download forms in ODK Collect on Android for offline work or use a web form. Offline browser collection requires a form configured for Enketo’s offline mode. Submissions go to ODK Central, which you can self-host or use through paid ODK Cloud hosting. See the [ODK documentation](https://docs.getodk.org/getting-started/).
 
-### EpiCollect5
+### Epicollect5
 
-EpiCollect5 is primarily a free hosted service for simple field surveys with a light mapping component, run by a small research team at the University of Oxford — and the platform is open source and self-hostable ([server code](https://github.com/epicollect5/epicollect5-server)), though almost everyone uses the hosted service. Forms are designed in the browser with basic branching; GPS, photos, audio, and video are collected offline.
+Epicollect5 is a free mobile and web survey tool developed at the University of Oxford. Its browser-based form builder supports conditional jumps, numeric validation, and repeatable subforms called branches. For example, you can record several species observations within one site visit. Branches cannot contain other branches.
 
-Available as native apps for Android and iPhone, plus web forms that can be shared as a link, for example on WhatsApp.
+Collectors can use the Android or iPhone app offline and upload entries later. They can also submit through a web link after signing in. Epicollect5 provides a free hosted service, and its server code is open source. See the [Epicollect5 user guide](https://docs.epicollect.net/) and [server repository](https://github.com/epicollect5/epicollect5-server).
 
-Trade-offs: the builder is not XLSForm, so complex skip logic, cross-question constraints, calculated fields, repeat groups that grow with household size, and cascading selects are hard or impossible; forms cannot be ported to other platforms without rebuilding; and there is no enumerator audit trail for timing and GPS ([limits compared here](https://www.surveyloopr.com/docs/guides/epicollect5-alternative)). Data lives on the EpiCollect server, and entries export as CSV or JSON.
+### ArcGIS Survey123
 
-### Survey123 (Esri)
+ArcGIS Survey123 is Esri’s survey tool for ArcGIS. You can design forms in a browser or from an XLSForm spreadsheet. Submissions can feed ArcGIS maps and dashboards. Creating and publishing a survey requires an ArcGIS account with the appropriate permissions.
 
-Survey123 is Esri's form-based field data collection tool, part of the ArcGIS system. Forms are designed on the web or from a spreadsheet, then filled in the field app or browser — offline if needed — and submissions flow straight into ArcGIS maps and dashboards.
+Collectors can download forms in Survey123 Mobile or the field app, fill them in offline, and submit when they reconnect. Browser forms require a connection to the survey service. Public surveys can accept responses without sign-in. Data is stored in ArcGIS Online or an ArcGIS Enterprise deployment. See the [ArcGIS Survey123 documentation](https://doc.esri.com/en/arcgis-survey123/latest/capture/main/capture-data-overview.html).
 
-Creating and publishing a survey always needs an Esri account; once shared, anyone can submit responses through a web link or the app — including anonymously, if the survey is set to public ([sharing options](https://doc.esri.com/en/arcgis-survey123/latest/analyze/sharesurvey.html)). Viewing results and managing data need an account, and data lives on the Esri server unless you run Esri Enterprise yourself. Guardian Connector can still pull that data in for backup.
+## Other field data collection tools
 
-## A note on FAIR, CARE, and control
+Not included in the comparison above, but have been used by Indigenous community organizations:
 
-**FAIR is about keeping data usable over time:** standard formats and clear descriptions, so maps and reports still work years later.
+* [Locus Map](https://www.locusmap.app/) for recording GPS tracks and using offline maps.
+* [QField](https://qfield.org/) for collecting field data offline using projects prepared in QGIS.
+* [SMART](https://smartconservationtools.org/) for collecting patrol data on smartphones and managing it in SMART Desktop.
+* [CyberTracker](https://www.cybertracker.org/) for recording wildlife and tracking observations.
 
-**CARE is about who decides:** the community should benefit from data about them and control who sees it. That is why hosting matters. Data on community devices (CoMapeo) or a community-run server (self-hosted ODK) stays under community control; data on someone else's server (hosted KoboToolbox, EpiCollect5, Survey123) depends on that provider's terms, location, and exit options. The two hosted 🟡s differ: KoboToolbox offers US or EU hosting; EpiCollect5 runs everything on a single UK host, as-is. For Esri, an Enterprise deployment or a governed setup like [Cadasta's](https://cadasta.org/data-sovereignty-governance/) changes the picture.
+**For Guardian Connector users**: you can export data from these tools and load supported files in Guardian Connector using the [Dataset Importer](/reference/gc-toolkit/gc-scripts-hub/dataset-importer).
 
-## Other tools
+## Additional resources
 
-Not included in the comparison above. All four are integrated with Guardian Connector as file imports rather than automated server syncs — you export a file from the app or desktop tool, and Guardian Connector ingests it:
-
-* [Locus Map](https://www.locusmap.app/) – GPS tracks and offline maps on Android. Often discussed for recording tracks, but there are no automated workflows for its information: tracks are exported as files and imported manually, so it sits outside this table.
-* [QField](https://qfield.org/) – map packages prepared elsewhere and carried offline; imported as GeoPackage files.
-* [SMART](https://smartconservationtools.org/) – patrol data managed in SMART Desktop, imported from an exported patrol XML file.
-* [CyberTracker](https://www.cybertracker.org/) – wildlife and patrol observations, imported from a mobile-app Backup ZIP.
-
-## Further reading
-
-* [Earth Defenders Toolkit Toolfinder](https://www.earthdefenderstoolkit.com/toolfinder/) — filters field-tested tools by goal, devices, and data rules; a good way to evaluate the options above for your own situation. Note its tool entries were last updated in 2022, so newer features may be missing.
-* [CoMapeo comparison by Digital Democracy](https://lab.digital-democracy.org/comapeo-comparison/) — a detailed, category-by-category comparison of field tools from the Awana and Digital Democracy team.
-* Comparison current as of December 2026 — apps change often, so check the official docs before deciding.
+* [Earth Defenders Toolkit Toolfinder](https://www.earthdefenderstoolkit.com/toolfinder/) filters tools by purpose, devices, and data rules. Note that its tool entries were last updated in 2022, so newer features or apps may be missing.
+* [Awana Digital’s CoMapeo comparison webpage](https://lab.digital-democracy.org/comapeo-comparison/) compares CoMapeo with other field data collection tools.
+* [SurveyLoopr’s offline survey app comparison](https://www.surveyloopr.com/docs/guides/offline-survey-app) covers ODK, KoboToolbox, Epicollect5, and other tools, with an emphasis on ODK.

@@ -178,6 +178,20 @@ These tools use a lot of electricity, which sits uneasily with work to care for 
 
 The Humanitarian OpenStreetMap Team and the Red Cross published a [Responsible AI Guide](https://responsibleai.guide/) that covers these topics, including energy and emissions, in more depth.
 
+## Additional concerns: using LLMs to vibe code applications
+
+LLMs can help you build a prototype or a custom app quickly. You may also find that contractors or technical support partners you work with are using LLMs to build apps for your organization. We at CMI also occasionally use LLMs to bootstrap custom data applications for partners. However, it’s important to protect sensitive information during development. A best practice is to have a developer review the app architecture before connecting real data, and have a plan in place for who will maintain the app after launch or after a contract ends.
+
+- **Use made-up data while building.** Keep community records, sensitive locations, and credentials out of prompts and any files the coding assistant can access. Make sure anyone building the app for you follows the same practice.
+
+    :::tip
+
+    Developers can use a tool like [LocalMock](https://localmock.dev/) to generate realistic fake data to help build the app. 
+    :::
+
+- **Review the app before connecting real data.** Have a developer screen who can see or change records and whether the app sends data to outside services. (You may want to actually ensure that the LLM generates the app in such a way that the boundaries are easily reviewable to begin with, to ensure a developer does not have to go digging to find the answers.) Any sharing should follow the protocols set by the community that governs the data.
+- **Agree on who will maintain it.** Someone needs to understand the code, apply security updates, fix bugs, resolve outages, and support users after launch or after a contract ends. A new app can also use more disk space, memory, and other system resources that may conflict with other applications on the same system (like a Guardian Connector server). Before commissioning or creating a custom app, check whether a tool you already use can meet the need or be adapted. Otherwise, have a plan in place for the long-term maintenance of the app.
+
 ## :warning: If you are unsure
 
 Ask before you paste. Talk with your organizational lead and with the community that governs the information. If a new AI product might be used for organizational work, decide that with those people before anyone tries it on real data.

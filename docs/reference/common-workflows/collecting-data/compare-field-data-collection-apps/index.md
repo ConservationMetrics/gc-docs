@@ -8,7 +8,7 @@ tags: [itu-1, itu-2, itu-3, opu, tsp]
 
 This page compares five commonly used tools for field data collection: **CoMapeo**, **KoboToolbox**, **ODK**, **Epicollect5**, and **ArcGIS Survey123**. It covers offline collection, how teams share and review data, hosting, access, and export options.
 
-It is not meant to be a comprehensive survey of all available data collection applications, nor a breakdown of all of the criteria that may be used to evaluate them. The intent is simply to give a snapshot of some of the most commonly asked questions and considerations that come to bear when evaluating these applications for your use case. 
+The intent is simply to give a snapshot of some of the most commonly asked questions and considerations that come to bear when evaluating these applications for your use case. It does not cover every available data collection application, nor every criterion that may be used to evaluate them.
 
 See [other field data collection tools](#other-field-data-collection-tools) for more options used by Indigenous community organizations and [additional resources](#additional-resources) for other comparisons.
 
@@ -21,13 +21,14 @@ In the tables below: ✅ supported · ⚠️ possible, with caveats · ❌ not a
 
 | Feature | CoMapeo | KoboToolbox | ODK | Epicollect5 | ArcGIS Survey123 |
 |---|---|---|---|---|---|
-| **User persona difficulty level (see [user personas](/overview/user-personas/index.md))** | ITU-1 | ITU-2 | ITU-2 | ITU-2 | ITU-2 |
+| **Experience needed (see [user personas](/overview/user-personas/index.md))** | Basic smartphone skills are enough (ITU-1) | Some comfort with data collection apps (ITU-2) | Some comfort with data collection apps (ITU-2) | Some comfort with data collection apps (ITU-2) | Some comfort with data collection apps (ITU-2) |
 | **Offline collection** | ✅ Yes, in the app | ✅ KoboCollect or a prepared web form | ✅ ODK Collect or a prepared Enketo form | ✅ Yes, in the mobile app | ✅ Download the survey in the mobile or field app first |
 | **When the team can see new records (see [note](#when-the-team-can-see-new-records))** | 🤝 After devices exchange data, even offline | ☁️ After server submission | ☁️ After server submission | ☁️ After server submission | ☁️ After server submission |
 | **Submit through a web link** | ❌ App required | ✅ Yes | ✅ Yes | ✅ Yes, with sign-in | ✅ Yes |
-| **Media** | [Photos, audio](https://docs.comapeo.app/docs/editing-observations-and-tracks/) | [Photos, audio, video, files](https://support.kobotoolbox.org/collecting_signatures.html) | [Photos, audio, video, signatures](https://docs.getodk.org/collect-intro/) | [Photos, audio, video](https://docs.epicollect.net/formbuilder/input-types) | [Photos, audio, files](https://doc.esri.com/en/arcgis-survey123/latest/create/main/xlsformmedia.html) |
-| **Form setup and customization** | [Custom categories and questions](https://awana.digital/comapeo). Limited skip logic and validation. | [Visual builder or XLSForm](https://support.kobotoolbox.org/form_design.html). Skip logic, validation, repeats. | [XLSForm](https://docs.getodk.org/web-forms-intro/). Logic, calculations, validation, repeats. | [Drag-and-drop builder](https://docs.epicollect.net/formbuilder/add-inputs). Conditional jumps, validation, repeatable subforms. | [Web designer or Survey123 Connect](https://doc.esri.com/en/arcgis-survey123/latest/get-started/installsurvey123.html). XLSForm for advanced logic and repeats. |
-| **Repeat monitoring** | [Separate observations](https://docs.comapeo.app/docs/editing-observations-and-tracks/). Link visits outside the app. | [Dynamic data attachments](https://support.kobotoolbox.org/dynamic_data_attachment_formbuilder.html) link follow-up forms | [ODK Entities](https://docs.getodk.org/central-entities/) link visits to a persistent record | [Child entries or branches](https://docs.epicollect.net/mobile-application/download-entries) record visits | [Inbox and related records](https://doc.esri.com/en/arcgis-survey123/latest/create/connect/prepareforediting.html) support revisits and separate visit records |
+| **Media** | [Photos, audio](https://docs.comapeo.app/docs/editing-observations-and-tracks/) | [Photos, audio, video, files, signatures](https://support.kobotoolbox.org/photo_audio_video_file.html) | [Photos, audio, video, files, signatures](https://docs.getodk.org/form-question-types/) | [Photos, audio, video](https://docs.epicollect.net/formbuilder/input-types) | [Photos, audio, video (as a file upload), files, signatures](https://doc.esri.com/en/arcgis-survey123/latest/create/main/xlsformmedia.html) |
+| **Visual form builder** | ⚠️ No visual builder, but [category sets](/reference/core-integrations/comapeo/camera-trap-deployment#customizing-the-category-set) can be drafted in a Google Sheets template | ✅ [Yes](https://support.kobotoolbox.org/form_design.html), or upload an XLSForm | ❌ No, [XLSForm](https://docs.getodk.org/web-forms-intro/) spreadsheet | ✅ [Yes, drag-and-drop](https://docs.epicollect.net/formbuilder/add-inputs) | ✅ [Yes, web designer](https://doc.esri.com/en/arcgis-survey123/latest/get-started/installsurvey123.html), or XLSForm in Survey123 Connect |
+| **Advanced logic (skip logic, validation, repeats)** | ❌ No | ✅ Yes | ✅ Yes, plus calculations | ✅ Yes, with one level of repeats (branches) | ✅ Yes, through XLSForm |
+| **Tracking changes over time (see [note](#tracking-changes-over-time))** | [Separate observations](https://docs.comapeo.app/docs/editing-observations-and-tracks/). Link visits outside the app. | [Dynamic data attachments](https://support.kobotoolbox.org/dynamic_data_attachment_formbuilder.html) link follow-up forms | [ODK Entities](https://docs.getodk.org/central-entities/) link visits to a persistent record | [Child entries or branches](https://docs.epicollect.net/mobile-application/download-entries) record visits | [Inbox and related records](https://doc.esri.com/en/arcgis-survey123/latest/create/connect/prepareforediting.html) support revisits and separate visit records |
 
 ### Notes
 
@@ -39,6 +40,12 @@ All five apps let collectors review entries on their own devices, whether those 
 
 - With KoboToolbox, ODK, Epicollect5, and Survey123, collectors can review entries on their own devices. For the standard survey workflow shown here, the rest of the team can view submissions after they reach the server and the team has access.
 
+#### Tracking changes over time
+
+Many monitoring projects return to the same place again and again. For example, a team might visit the same water source every month to record its condition, or check the same camera trap each season. To see how that place changes over time, each new visit needs to be connected to the earlier ones.
+
+The table shows how each app handles this. Some apps link each visit to a shared record for the site. Others record each visit separately, and the team connects them afterwards, for example by using a consistent site name or ID.
+
 ## 🔐 Hosting, security, and data governance {#hosting-security-and-data-governance}
 
 | Feature | CoMapeo | KoboToolbox | ODK | Epicollect5 | ArcGIS Survey123 |
@@ -47,9 +54,8 @@ All five apps let collectors review entries on their own devices, whether those 
 | **Free hosted option** | ⚠️ Through Awana Digital or via Guardian Connector | ⚠️ [Community Plan](https://support.kobotoolbox.org/creating_account.html) for eligible nonprofits, with limits | ❌ ODK Cloud is paid | ✅ Yes | ❌ No (free trial only) |
 | **Self-hosting** | ✅ Optional remote archive | ⚠️ Server code available (see [note](#about-self-hosting)) | ✅ ODK Central | ⚠️ Server code available (see [note](#about-self-hosting)) | ✅ ArcGIS Enterprise |
 | **Data storage** | Participating devices, plus optional archive | KoboToolbox server or own deployment | ODK Cloud or own Central deployment | Epicollect5 service or own deployment | ArcGIS Online or ArcGIS Enterprise |
-| **Sensitive records** | Invite-only exchange and [mobile app passcode](https://docs.comapeo.app/docs/selecting-device-roles-and-teams/) | Project permissions and optional [KoboCollect encryption](https://support.kobotoolbox.org/encrypting_forms.html) | Project roles and optional [submission encryption](https://docs.getodk.org/central-encryption/) | [Private projects](https://docs.epicollect.net/web-application/set-project-details) with member-only access | Separate [submission and results permissions](https://doc.esri.com/en/arcgis-survey123/latest/analyze/sharesurveyresults.html) |
 | **FAIR: Export formats (see [note](#about-fair-and-care))** | [GeoJSON, ZIP with media](https://docs.comapeo.app/docs/understanding-comapeo-s-core-concepts-and-functions/) | [XLSX, CSV, GeoJSON, KML](https://support.kobotoolbox.org/data_analysis.html) | [CSV ZIP](https://docs.getodk.org/central-submissions/) with repeat tables and attachment options | [CSV, JSON](https://docs.epicollect.net/web-application/downloading-data). Media separately. | [CSV, Excel, KML, shapefile, file geodatabase](https://doc.esri.com/en/arcgis-survey123/latest/get-started/faqanalyzeresults.html) |
-| **CARE: Who grants access? (see [note](#about-fair-and-care))** | Project coordinators | Project owners or authorized collaborators | Project managers or server admins | Project managers for private projects | Survey owners or authorized admins |
+| **CARE: How precisely can project admins control access? (see [note](#about-fair-and-care))** | **Basic.** [Coordinators and participants](https://docs.comapeo.app/docs/selecting-device-roles-and-teams/); all members see all project data | **Detailed.** [Separate permissions](https://support.kobotoolbox.org/managing_permissions.html) to view, add, edit, validate, or delete, and collectors can be limited to their own submissions | **Moderate.** [Project roles](https://docs.getodk.org/central-users/) such as manager, viewer, and data collector | **Moderate.** [Roles](https://docs.epicollect.net/web-application/manage-users) such as manager, curator, collector, and viewer; collectors only see their own entries | **Basic.** [Shared separately](https://doc.esri.com/en/arcgis-survey123/latest/analyze/sharesurveyresults.html) for submitting and for viewing results, with specific groups, the whole organization, or the public |
 | **CARE: Can communities control where data is stored? (see [note](#about-fair-and-care))** | ✅ Yes, on community devices or a community-run archive | ⚠️ Server code available for a community-run deployment (see [note](#about-self-hosting)) | ✅ Yes, with community-run ODK Central | ⚠️ Server code available for a community-run deployment (see [note](#about-self-hosting)) | ✅ Yes, with community-managed ArcGIS Enterprise |
 
 ### Notes
@@ -60,10 +66,16 @@ Self-hosting means your organization or its technical partner runs and maintains
 
 Some of the servers mentioned above can be self-hosted, but it is difficult, so they are typically used through their hosted service. These are marked ⚠️ "Server code available" instead of ✅ "Yes."
 
-#### About encryption
+#### Protecting sensitive data
 
-Encryption has trade-offs
-Encrypting submissions can affect downstream workflows. KoboCollect encryption requires the private key to decrypt submissions. ODK submission encryption limits access through some exports and integrations. See [KoboToolbox encryption](https://support.kobotoolbox.org/encrypting_forms.html) · [ODK encryption](https://docs.getodk.org/central-encryption/)
+Some records, such as sacred sites or the locations of threatened species, should only be seen by certain people. All five apps let you limit who can see a project's records (see "CARE: How precisely can project admins control access?" above). Beyond that, each app offers some extra protections:
+
+- **CoMapeo**: only devices invited to a project can exchange its data, and the mobile app can be locked with a [passcode](https://docs.comapeo.app/docs/selecting-device-roles-and-teams/) in case a phone is lost.
+- **KoboToolbox** and **ODK**: forms can optionally be encrypted, so submissions can only be read by someone holding a private key, even by people with access to the server. See [KoboToolbox encryption](https://support.kobotoolbox.org/encrypting_forms.html) and [ODK encryption](https://docs.getodk.org/central-encryption/).
+- **Epicollect5**: [private projects](https://docs.epicollect.net/web-application/set-project-details) are visible only to project members.
+- **ArcGIS Survey123**: you can [separately control](https://doc.esri.com/en/arcgis-survey123/latest/analyze/sharesurveyresults.html) who can submit responses and who can view the results.
+
+Encryption has trade-offs. If the private key is lost, encrypted KoboToolbox submissions cannot be read. Encrypted ODK submissions cannot be used in some exports and integrations, which may affect getting the data into tools like Guardian Connector.
 
 #### About FAIR and CARE
 
@@ -113,7 +125,7 @@ Collectors can download forms in Survey123 Mobile or the field app, fill them in
 
 ## 🧰 Other field data collection tools {#other-field-data-collection-tools}
 
-Not included in the comparison above, but have been used by Indigenous community organizations:
+The following tools are less widely used, so they are not included in the comparison above. However, Indigenous community organizations have used them before:
 
 * [Locus Map](https://www.locusmap.app/) for recording GPS tracks and using offline maps.
 * [QField](https://qfield.org/) for collecting field data offline using projects prepared in QGIS.
@@ -122,7 +134,7 @@ Not included in the comparison above, but have been used by Indigenous community
 
 :::note For Guardian Connector users
 
-You can export data from these tools and load supported files in Guardian Connector using the [Dataset Importer](/reference/gc-toolkit/gc-scripts-hub/dataset-importer).
+You can also export data from these tools and load supported files in Guardian Connector using the [Dataset Importer](/reference/gc-toolkit/gc-scripts-hub/dataset-importer).
 
 :::
 

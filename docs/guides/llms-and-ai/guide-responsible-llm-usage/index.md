@@ -8,13 +8,13 @@ description: How anyone, including Indigenous Peoples' organizations, can use Ch
 
 ChatGPT, Claude, Gemini, Copilot, and similar tools can help you draft a paragraph, explain a chart, or sketch a formula. They are also someone else's computers. Whatever you type or paste is sent to that company, stored there, and, unless you change your settings, may be used to train later models.
 
-This guide is for anyone who needs to decide what is safe to type or paste. That includes Indigenous Peoples' organizations, community groups, and other organizations. You can follow it whether or not you use Guardian Connector. You do not need to be a programmer.
+This guide is for anyone who needs to decide what is safe to type or paste. That includes Indigenous Peoples' organizations, community groups, and other organizations. You can follow it whether or not you use Guardian Connector. You do not need to have a technical background.
 
 A **large language model (LLM)** is the system behind these chat tools. In this guide, "AI assistant" means ChatGPT, Claude, Gemini, and other LLM chat products, including assistants built into email, documents, or code editors.
 
 :::warning Policies and settings change often
 
-Privacy policies, training switches, plan names, and what a company promises to do with your chats change often. The steps in this guide are a snapshot. Before you rely on them, look up the provider's latest commitment on their own site and confirm the setting in the account you are actually using.
+Privacy policies, training switches, plan names, and what a company promises to do with your chats change often. Before you rely on them, look up the provider's latest commitment on their own site and confirm the setting in the account you are actually using.
 
 For the latest Indigenous-led resources on AI, data sovereignty, and community policy, consult the [Indigenous AI Commons](https://indigenousaicommons.org/). It is a living index, updated as communities and researchers publish new work.
 
@@ -30,27 +30,25 @@ On a typical free or personal account, that company can:
 - Use what you sent, and what the assistant replied, to train or improve its models
 - Review some conversations for safety
 
-Turning off training, covered [below](#turn-off-model-training), limits the second item for new chats. The conversation still leaves your computer. The company still receives it.
+Turning off training, covered [below](#turn-off-model-training), limits the second item for new chats. But the conversation still leaves your computer, and the company still receives it.
 
 A large company that runs this kind of service is hard to audit. You can accept a setting or a contract that says your chats will not be used for training. You cannot see the systems, the staff access, or the later product changes that would show whether that promise holds. The reliable protection is to keep sensitive records from reaching the company at all, including on an account that says the data will not be used.
 
-There is no reliable way to pull information back out of a model that has already been trained on it. Treat a paste as permanent.
+There is no reliable way to pull information back out of a model that has already been trained on it. Treat a paste as permanent; deleting a chat won’t undo any training that already used it.
 
 :::note What "trained on your information" means
 
 Training is how a company builds the next version of a model, or a newer revision of the one people are using now. Conversations become part of the material that shapes how that version responds. It picks up patterns from what was sent: the words, the facts, and the kind of answer that followed.
 
-A chat can follow the thread you are already in. Training reaches past your account. The newer model then answers anyone who uses it, anywhere, with that influence baked in. You do not get a private copy, and other people do not see your chat history. They meet a model that has been nudged by what you gave it.
+A chat can follow the thread you are already in. If the provider uses your chat for training, it can affect how a later version of the model responds to other people. Other people do not see your chat history, but they use a model that has been influenced by what you shared with it.
 
 Distinctive details, such as a place name, a family name, or a phrase that appears almost nowhere else, can sometimes come back out in a later answer. That is less common than a general shift in how the model responds. Either way, you cannot aim the effect, and you cannot undo it.
 
 :::
 
-This sits alongside the wider duty to keep authority over community information with the community. See [Data Sharing Protocols Grounded in Indigenous Data Sovereignty](/guides/data-sovereignty/guide-data-sovereignty-and-protocols/).
-
 ## Keep sensitive information in your own systems
 
-The people a record is about, or the community authority that governs it, decide whether it can leave your systems. Having the file on your laptop does not grant that permission. Pasting it into ChatGPT, Claude, Google Gemini, Microsoft Copilot, or Meta (i.e. via WhatsApp) shares it with an outside company.
+The community should decides how its information can be shared; see [Data Sharing Protocols Grounded in Indigenous Data Sovereignty](/guides/data-sovereignty/guide-data-sovereignty-and-protocols/). The people a record is about, or the community authority that governs it, should decide whether it can leave your systems. Having the file on your laptop does not grant that permission. Pasting it into ChatGPT, Claude, Google Gemini, Microsoft Copilot, or Meta (i.e. via WhatsApp) shares it with an outside company.
 
 Keep all of the following out of AI assistants unless those people have agreed to this specific use:
 
@@ -72,29 +70,27 @@ If you would not hand this text, file, or recording to a company you do not cont
 
 ## Questions you can still ask
 
-An assistant is useful for the method. The records stay with you.
+Ask how to do the work without sharing the records. For example, ask for a spreadsheet formula using made-up numbers, then apply it to your own file.
 
 These are reasonable things to send:
 
 - A question about how a tool works ("How do I total a column in a spreadsheet?")
 - Column or field names, such as `"Age"` or `"submission_time"`
-- Made-up examples that match the shape of the data, such as a fake code `"choice_a"` or a fake distance `3.5`
+- Made-up examples in the same format as your records, such as a fake code `"choice_a"` or a fake distance `3.5`
 - Public documentation, or your own draft after names, places, and findings have been removed
 - A request for a grammar check on text you wrote about a general topic
 
 The same pattern works for formulas and database queries: send the column names and made-up examples, and keep the real rows with you. If you use Superset in Guardian Connector, [Helpful SQL Queries for Superset](/reference/gc-toolkit/superset/queries/#using-llms-to-generate-sql-queries) walks through that pattern.
 
-**A prompt that keeps the data with you:**
+**✅ OK to send — a request for an outline**
 
-> I need an outline for a one-page community meeting note about camera-trap maintenance. Use three headings: where we worked, what we serviced, and what we still need to decide. Leave blanks where the real places and findings go. I will fill those in. Do not invent results.
+> I need an outline for a one-page community meeting note about camera-trap maintenance. Use three headings: where we worked, what we serviced, and what we still need to decide. Leave blanks for the locations and findings so I can fill them in later.
 
-**A prompt that sends the data away:**
+**❌ Keep out of the chat — a camera-trap export with real locations**
 
-> Here is last month's camera export, with coordinates and species. Write the community meeting note.
+> Here is last month’s camera-trap export, with coordinates and species. Write the community meeting note.
 
-Use the first kind.
-
-## Notice where an assistant is listening
+## Check for AI features in the tools you use
 
 These tools are showing up inside programs people already trust: email, documents, search, messaging, and the web browser itself. A familiar screen can start reading what you type after an update. Before you put sensitive information into a tool, look for an assistant on that screen.
 
@@ -106,17 +102,17 @@ Using ChatGPT and Claude is by choice: you open them and you type. A growing set
 - The computer's own system can sit beside every window. Copilot on Windows is one example.
 - A program you installed can add an assistant that reads the file or the call. Adobe Acrobat's AI Assistant does this with PDFs. Writing tools do it with the document on screen. As of November 2026, Google's Gemini and Zoom's meeting assistants still wait for you to turn them on. Check again after each update, because that default can change.
 
-You were searching, reading, or meeting. If an assistant is on that screen, the text, the file, or the conversation can still go to that company's servers.
+Depending on the tool and its settings, an AI feature can process a search query, an open document, or a meeting transcript, and the information is sent to that company's servers.
 
 :::
 
-Sharing with another person can continue the trip. A file you send to a colleague, a funder, or a support contact may be pasted into their assistant, or summarized by an assistant their email offers automatically. Ask what will happen to it, the same way you would ask before handing over a paper copy.
+Before sending a sensitive file to a colleague, funder, or support contact, ask how they’ll handle it. They might paste it into an AI assistant to review it, or an assistant built into their email might summarize it automatically. Ask what will happen to the file, the same way you would ask how someone plans to use or share a paper copy.
 
-A page open in your browser can feel like your own workspace. It sits inside the boundary of whoever hosts that website. What you type, upload, or display there is on their servers, including when the page shows your map, your dashboard, or your draft.
+A page open in your browser can feel like your own workspace. Before you enter sensitive information, check who runs the site and what they can access. If you type information into the site, upload a file, or open a map, dashboard, or draft hosted there, the company that runs the site may have access to that content.
 
-If you do use a chat tool, prefer its website and choose every word you send. [claude.ai](https://claude.ai) and [ChatGPT](https://chatgpt.com) work this way: nothing goes until you type or paste it. That is a narrower door than a desktop app, a browser extension, or an assistant inside email or documents, which can read open files, a connected Drive folder, or the page you are on. A question you thought was general can leave with a spreadsheet, a map, or a password that was sitting in the same folder.
+Before using an AI assistant, check what it can access. An assistant built into your browser, email, or editor may be able to read the page you’re on, open files, or search connected folders, depending on its permissions. If you’re asking a general question, you can open the chat directly on [claude.ai](https://claude.ai) or [ChatGPT](https://chatgpt.com), type the question, and leave file uploads and connected apps out of the chat.
 
-Be selective before you install those. If you already use one, disconnect folders that hold sensitive records, exports, and sign-in details. The website is still the host's computer. Choosing what to paste limits the amount that goes. The host still holds whatever you send.
+Before installing an AI desktop app or browser extension, check which files, folders, and browser tabs it asks to access. If you already use one, disconnect any folders that hold sensitive records, exports, or sign-in details. The company also runs the chat on its website. Typing the question yourself gives you control over what you include, and the company still receives whatever you send.
 
 ## Turn off model training
 
@@ -158,7 +154,7 @@ ChatGPT has a similar feature, called [Sites](https://chatgpt.com/features/sites
 
 :::
 
-### A few limits that survive the switch
+### What turning off training changes
 
 - The conversation is still sent to and stored by the company. A setting that says it will not be used for training is difficult to verify from the outside.
 - A thumbs-up or thumbs-down on a reply can allow that conversation to be used for training. Skip those buttons when the chat includes anything you would not want reused.
@@ -174,13 +170,13 @@ If a new product appears, read its privacy terms before anyone on the team uses 
 
 ## Additional concerns: energy use and bias
 
-These tools use a lot of electricity, which sits uneasily with work to care for land and community. They also repeat biases present in the text they were trained on, including biased descriptions of people, places, and species. This guide leaves both topics open. The choice you can make today is what information you send, and whether a person remains responsible for the words and the analysis.
+These tools use a lot of electricity, which sits uneasily with work to care for land and community. They also repeat biases present in the text they were trained on, including biased descriptions of people, places, and species.
 
 The Humanitarian OpenStreetMap Team and the Red Cross published a [Responsible AI Guide](https://responsibleai.guide/) that covers these topics, including energy and emissions, in more depth.
 
-## Additional concerns: using LLMs to vibe code applications
+## Additional concerns: Using AI to build apps
 
-LLMs can help you build a prototype or a custom app quickly. You may also find that contractors or technical support partners you work with are using LLMs to build apps for your organization. We at CMI also occasionally use LLMs to bootstrap custom data applications for partners. However, it’s important to protect sensitive information during development. A best practice is to have a developer review the app architecture before connecting real data, and have a plan in place for who will maintain the app after launch or after a contract ends.
+LLMs can help you build a prototype or a custom app quickly. You may also find that contractors or technical support partners you work with are using LLMs to build apps for your organization. At CMI, we sometimes use AI to build early versions of custom apps for partners. However, it’s important to protect sensitive information during development. A best practice is to have a developer review the app architecture before connecting real data, and have a plan in place for who will maintain the app after launch or after a contract ends.
 
 - **Use made-up data while building.** Keep community records, sensitive locations, and credentials out of prompts and any files the coding assistant can access. Make sure anyone building the app for you follows the same practice.
 
@@ -189,7 +185,7 @@ LLMs can help you build a prototype or a custom app quickly. You may also find t
     Developers can use a tool like [LocalMock](https://localmock.dev/) to generate realistic fake data to help build the app. 
     :::
 
-- **Review the app before connecting real data.** Have a developer screen who can see or change records and whether the app sends data to outside services. (You may want to actually ensure that the LLM generates the app in such a way that the boundaries are easily reviewable to begin with, to ensure a developer does not have to go digging to find the answers.) Any sharing should follow the protocols set by the community that governs the data.
+- **Review the app before connecting real data.** Have a developer screen who can see or change records and whether the app sends data to outside services. (Ask whoever builds the app to document who can read or edit records and which outside services receive data.) Any sharing should follow the protocols set by the community that governs the data.
 - **Agree on who will maintain it.** Someone needs to understand the code, apply security updates, fix bugs, resolve outages, and support users after launch or after a contract ends. A new app can also use more disk space, memory, and other system resources that may conflict with other applications on the same system (like a Guardian Connector server). Before commissioning or creating a custom app, check whether a tool you already use can meet the need or be adapted. Otherwise, have a plan in place for the long-term maintenance of the app.
 
 ## :warning: If you are unsure

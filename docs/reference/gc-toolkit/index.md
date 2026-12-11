@@ -43,5 +43,5 @@ Additional tools can be added to a Guardian Connector instance as needed. For ex
 Guardian Connector also relies on several third-party services that are not hosted as part of the Guardian Connector infrastructure but provide additional functionality to the platform:
 
 - [Auth0](./externally-hosted/auth0/) - Authentication and authorization platform
-- [Mapbox](./externally-hosted/mapbox/) - Mapping and geospatial data visualization platform
+- [Mapbox](/reference/companion-applications/spatial-tools/mapbox/) - Mapping and geospatial data visualization platform
 - [Twilio](./externally-hosted/twilio/) - SMS and voice communication platform

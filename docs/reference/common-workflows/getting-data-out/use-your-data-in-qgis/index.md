@@ -6,7 +6,7 @@ tags: [itu-2, itu-3, opu, tsp]
 
 # Use your data in QGIS
 
-[QGIS](/reference/companion-applications/qgis) is a powerful open-source GIS application that can work with spatial data from Guardian Connector. This guide shows you how to download your data and open it in QGIS for analysis and visualization.
+[QGIS](/reference/companion-applications/spatial-tools/qgis) is a powerful open-source GIS application that can work with spatial data from Guardian Connector. This guide shows you how to download your data and open it in QGIS for analysis and visualization.
 
 :::tip
 This workflow works with any GIS software, including ArcGIS, QGIS, or other spatial analysis tools. The key is downloading your data as files and opening them in your preferred GIS application.

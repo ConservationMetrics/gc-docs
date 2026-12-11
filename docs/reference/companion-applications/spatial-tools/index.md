@@ -5,177 +5,84 @@ tags: [itu-2, itu-3, opu, tsp]
 
 # Spatial tools
 
-Geographic information systems (GIS) and related mapping tools are used to open, inspect, edit, and publish maps and spatial data. They can be grouped by how they run and how much they do: desktop GIS, browser-based GIS, lightweight mapping tools, and single-purpose editors for one file or task.
+Use this guide to choose a tool for working with spatial data or making a map. You can use more than one tool in the same workflow. For example, you might check and edit territory boundaries in QGIS, then use an approved copy of those boundaries in a web map or story map.
 
-## Tasks
+:::tip Tool pages
+Some spatial tools have their own pages with more detail on using them with Guardian Connector:
 
-These are the main tasks people use a GIS tool for. Most of the tools here cover them; where a tool does not, the exception is noted.
-
-### Viewing local files
-
-Viewing means opening a file that is already on the device. Full GIS tools open common formats; lighter tools support a narrower set.
-
-### Adding data
-
-Adding data means creating a feature, such as a point, line, or polygon, or importing a set of features from a file. Most tools can do both by drawing on the map or opening a file. A spreadsheet is limited to edit tabular data like feature attributes.
-
-### Modifying data
-
-Modifying data means changing the geometry or attributes of existing features, one at a time or in a set.
-
-### Reporting
-
-Reporting covers three outputs: a printable map or PDF, a story map, and a static web page. 
-
-| Output | Tools |
-|---|---|
-| Printable map or PDF | [QGIS](https://docs.qgis.org/latest/en/docs/user_manual/print_layout/index.html), [GeoLibre](https://geolibre.app/user-guide/print-layout/), [RustGIS](https://rustgis.app/user-guide/layouts/), [ArcGIS Pro](https://pro.arcgis.com/en/pro-app/latest/help/layouts/layouts-in-arcgis-pro.html), [ArcGIS Online](https://doc.arcgis.com/en/arcgis-online/get-started/print-maps-mv.htm) |
-| Story map or narrative | [QGIS with QStoryMap](https://plugins.qgis.org/plugins/QStoryMap), [GeoLibre Story Maps](https://geolibre.app/user-guide/storymaps/), [ArcGIS StoryMaps](https://www.esri.com/en-us/arcgis/products/arcgis-storymaps/overview), [Google Earth projects](https://www.google.com/earth/outreach/learn/create-a-map-or-story-in-google-earth-web) |
-| Static web page | [QGIS with qgis2web](https://github.com/qgis2web/qgis2web), [GeoLibre Export as HTML](https://geolibre.app/user-guide/projects/#export-as-html), [RustGIS](https://rustgis.app/user-guide/sharing/) |
-
-The static web page row lists tools that export a static page. ArcGIS and Google Earth are not listed for static pages because they produce hosted maps or file exports, and geojson.io exports data files.
-
-## The tools
-
-### QGIS
-
-QGIS is a free, open source desktop GIS, and runs on Windows, macOS, and Linux. Opens common vector and raster formats, edits features and attributes, and produces print layouts, atlases, and reports.
-
-### GeoLibre
-
-Free, open-source GIS that runs in a browser, as a desktop app, and on Android and iOS. Opens common vector and raster formats, edits attributes and geometry, and includes field collection, a print layout with atlas, and story maps. 
-
-### RustGIS
-
-Free, open-source GIS for Windows, macOS, Linux, browser, Android, and iOS. Opens common vector and raster formats, edits features, and includes layouts, map series, and field packages for offline work. GDAL formats and folder File Geodatabases are desktop-only.
-
-### ArcGIS (Pro and Online)
-
-Commercial Esri platform. ArcGIS Pro is a Windows desktop application with editing, layouts, map series, and offline license checkout. ArcGIS Online runs in a browser with online editing and sharing, and prints maps with layout templates. ArcGIS Pro requires a license; ArcGIS Online requires an ArcGIS account. ArcGIS StoryMaps is included with ArcGIS user types; a free public account can create stories with some features unavailable.
-
-### Google Earth web
-
-Google Earth Standard is free; Professional and Professional Advanced are paid plans. The web and mobile app work with Google imagery and KML projects, and add placemarks, paths, and polygons. Projects require a Google account and are saved in Google Drive.
-
-:::note Google Earth Pro on desktop
-Google Earth Pro for desktop will no longer be available for download beginning June 25, 2027. Google's notice says existing installations can continue to be used and recommends Google Earth on web and mobile. The web version supports projects with placemarks, paths, and polygons. See [Import data into Google Earth](https://developers.google.com/maps/documentation/earth/import-data) for supported formats, the import limits, and read-only data layers. Projects can be exported as KML.
+- **[QGIS](/reference/companion-applications/spatial-tools/qgis/)**: how QGIS fits with Guardian Connector. For step-by-step instructions, see [Use your data in QGIS](/reference/common-workflows/use-your-data-in-qgis/).
+- **[Mapbox](/reference/companion-applications/spatial-tools/mapbox/)**: how Mapbox is used in Guardian Connector, including customizing map styles, updating tilesets, and downloading vector tiles.
 :::
 
-### geojson.io
+## What do you want to do?
 
-A static browser application for creating, viewing, and editing spatial data. It imports and exports GeoJSON, KML, CSV, and Shapefile; draws points, lines, polygons, rectangles, and circles; and edits feature properties in bulk. It has no server component and can be hosted as static files. The basemap needs a connection. It works on a file rather than a project, and it does not produce reports.
+| Task | Examples | Where to start |
+| --- | --- | --- |
+| Explore spatial data | Inspect boundaries and attributes, filter observations, or compare layers with satellite imagery. | **QGIS** or **ArcGIS Pro** for multiple layers and detailed inspection. **Google Earth web** for imagery and place-based review. **geojson.io** for a quick check of a GeoJSON file. |
+| Edit spatial data | Draw a survey area, correct a boundary, or update attributes on existing features. | **QGIS** or **ArcGIS Pro** for editing datasets and checking geometry. **ArcGIS Online** for editing a shared feature layer when you have permission. **Google Earth web** for project annotations or **geojson.io** for simple edits to a file. |
+| Run spatial analysis | Measure area, create a buffer, clip a layer to a territory, or count observations by management zone. | **QGIS** or **ArcGIS Pro** for a broad range of vector and raster tools. **ArcGIS Online** can run many common analyses, depending on privileges and available credits. |
+| Produce a print map | Lay out a map with a title, legend, scale bar, and inset, then export it to PDF. | **QGIS** or **ArcGIS Pro** for page layouts and map series. **Mapbox Studio** can export a [high-resolution map image](https://docs.mapbox.com/console-tools/studio/studio-interface/) to place in a print layout. |
+| Publish an interactive web map | Let people pan and zoom, switch layers, or click features to see details. | **ArcGIS Online** for hosted web maps. **QGIS with qgis2web** for a static web export. **Mapbox GL JS** or **MapLibre GL JS** for a custom map on a website. |
+| Publish a story map | Combine maps, text, and photos to guide readers through a topic or a series of places. | **ArcGIS StoryMaps** or **Terraso Story Maps** for a hosted visual editor, **Google Earth web** for a tour of places, or a **Mapbox** or **MapLibre** template for a custom site. |
 
-## Differences
+## Tools at a glance
 
-### Access and cost
+| Tool | Where it runs | Data and sharing |
+| --- | --- | --- |
+| [QGIS](/reference/companion-applications/spatial-tools/qgis/) | Free and open source. Install on Windows, macOS, or Linux. | Work with local vector and raster files, connect to PostGIS, or use online layers. Exchange files and project packages or work with a shared database when your team has access. |
+| [ArcGIS Pro](https://pro.arcgis.com/en/pro-app/latest/get-started/get-started.htm) | Licensed desktop GIS for Windows. | Work with local files and geodatabases, connect to enterprise databases, or use and publish layers through ArcGIS Online or ArcGIS Enterprise. Supports offline work with local data and an appropriate license setup. |
+| [ArcGIS Online](https://www.esri.com/en-us/arcgis/products/arcgis-online/overview) | Hosted platform that runs in a browser. Publishing and editing depend on your account and privileges. | Publish hosted layers, build web maps, and share them with groups, your organization, or the public. Edit shared layers when enabled. Some operations consume credits. |
+| [Google Earth web](https://earth.google.com/web/) | Browser-based. Sign in with a Google account to create and share Drive projects. | Explore imagery and build projects with placemarks, lines, polygons, and slides. [Import supported files](https://developers.google.com/maps/documentation/earth/import-data) as editable features or read-only layers, subject to format and size limits. |
+| [Mapbox](https://docs.mapbox.com/) | [Mapbox Studio](https://docs.mapbox.com/console-tools/studio/) is a browser-based visual editor for map styles. Mapbox GL JS is a JavaScript library for websites. | Use Studio to preview changes to colors, labels, and layer visibility, then publish the style and use its URL in your web map. Mapbox services use an access token and may incur [usage charges](https://www.mapbox.com/pricing/). |
+| [MapLibre GL JS](https://maplibre.org/projects/gl-js/) | Open-source JavaScript library for websites. | Build interactive maps using your choice of basemap, tiles, and data sources. [Maputnik](https://maputnik.github.io/) is a visual style editor for MapLibre. Applying a style takes more setup than with Studio. Export the style JSON, make it available to your web map, and check that its tiles, fonts, and icons load. |
+| [geojson.io](https://geojson.io/) | Free, open-source browser tool. Basic file work requires no account. | Open a GeoJSON file, inspect its attributes, draw or edit features, and save a new file. Useful for a quick visual check before importing or publishing a layer. |
 
-| Tool | [Type](#type) | Maturity | Open source | Cost | Account | Install | Platform |
-|---|---|---|---|---|---|---|---|
-| QGIS | Full GIS | Established | Yes | Free | None | Required | Windows, macOS, Linux |
-| GeoLibre | Full GIS | Newcomer | Yes | Free | None | Optional | Browser, desktop, Android, iOS |
-| RustGIS | Full GIS | Newcomer | Yes | Free | None | Optional | Browser, desktop, Android, iOS |
-| ArcGIS (Pro and Online) | Full GIS | Established | No | Subscription | ArcGIS account | Pro: required; Online: none | Windows, browser |
-| Google Earth web | Lightweight mapping | Established | No | Free / paid plans | Google account | Web: none; mobile: app | Browser, Android, iOS |
-| geojson.io | Single-purpose | Established | Yes | Free | None | None | Browser |
+:::note Experimental GIS tools
 
-#### Type
+**[GeoLibre](https://geolibre.app/)** and **[RustGIS](https://rustgis.app/)** are open-source GIS projects under active development. Features can change quickly, and both have a shorter track record in day-to-day GIS workflows. Try a representative dataset and check that the features you need work on your platform before relying on either for fieldwork or production.
 
-- Full GIS: editing, layouts, and a project workspace.
-- Lightweight mapping: imagery and map projects with fewer GIS controls. Single-purpose: one file or one task.
+- **GeoLibre** offers a browser-based GIS workspace alongside desktop and mobile versions. Its [print layout editor](https://geolibre.app/user-guide/print-layout/) and [built-in story map editor](https://geolibre.app/user-guide/storymaps/) are worth exploring if you want to work on both outputs in the same project.
+- **RustGIS** offers desktop, browser, and mobile versions. Its [offline field packages](https://rustgis.app/user-guide/field-work/) can bundle selected features, local basemaps, and referenced photos for use away from a connection. [Supported formats](https://rustgis.app/installation/) vary by platform.
 
-### Offline, data, and collaboration
+:::
 
-| Tool | [Offline](#offline) | [Data location](#data-location) | [Collaboration](#collaboration) |
-|---|---|---|---|
-| QGIS | Yes | Local | File-based |
-| GeoLibre | Partial | Local | Shared link |
-| RustGIS | Partial | Local | File or field package |
-| ArcGIS (Pro and Online) | Partial | Local or ArcGIS cloud | Shared maps |
-| Google Earth web | No | Google Drive | Shared project |
-| geojson.io | No | Browser | File-based |
+### Work offline or share data with a team
 
-#### Offline
+- **Prepare for offline work.** QGIS and ArcGIS Pro can open, edit, and analyze local data without an internet connection. Download the layers and basemaps you need before going offline. For ArcGIS Pro with a Named User license, [authorize offline use](https://pro.arcgis.com/en/pro-app/latest/get-started/start-arcgis-pro-with-a-named-user-license.htm) before disconnecting, if your organization allows it.
+- **Decide what people need to share.** A map link lets people see the layers they have access to. A shared feature layer or database can let authorized editors work on the same data. If you share a desktop GIS project that refers to local files, include those files or package the project so others can open its layers.
+- **Check access to the data as well as the map.** Before publishing, confirm which layers, attributes, and photos are approved for that audience. If a web map loads a GeoJSON file, viewers can retrieve the file even when some properties are hidden from the pop-ups.
 
-Partial: a desktop or mobile component works offline, or offline basemaps are available, but the browser version needs a connection.
+## Publish a web map or story map
 
-#### Data location
+### Interactive web maps
 
-QGIS, GeoLibre, and RustGIS work from local files. ArcGIS Pro can work locally or with ArcGIS Online or ArcGIS Enterprise. Google Earth projects are stored in Google Drive. geojson.io processes data in the browser.
+- **[Mapbox GL JS](https://docs.mapbox.com/mapbox-gl-js/) or [MapLibre GL JS](https://maplibre.org/maplibre-gl-js/docs/)** give you control over how a map behaves on your site. Use them when you need interactions such as selecting a territory to filter observations or toggling between survey years. Plan for who will update the data and maintain the page.
+- **ArcGIS Online** is a starting point when your organization already manages layers and sharing permissions there. Build the map in Map Viewer, configure pop-ups, and set access for both the map and its layers.
+- **[qgis2web](https://github.com/qgis2web/qgis2web)** exports a QGIS project as an interactive web page. Upload the exported files to a web server. Check the result in a browser before sharing, since some QGIS styling and settings may not carry over.
 
-#### Collaboration
+### Story maps
 
-Collaboration ranges from exchanging exported files to sharing a live map or project. QGIS and geojson.io are file-based. GeoLibre shares links and embeds. RustGIS exports a static page and field packages. ArcGIS shares web maps and groups. Google Earth shares projects.
+- **[Mapbox Storytelling](https://github.com/mapbox/storytelling)** and the **[MapLibre GL Storytelling template](https://github.com/digidem/maplibre-storymap)** provide starting points for stories that change the map view as the reader scrolls. Both require editing the template files and hosting the resulting site. Check which map services and data files the story loads.
+- **[Terraso Story Maps](https://terraso.org/terraso-story-maps/)** is a free, open-source tool with a hosted editor for nonprofits and community groups. Build a story in chapters that move the map from place to place, with map layers, text, photos, video, or audio.
+- **[ArcGIS StoryMaps](https://www.esri.com/en-us/arcgis/products/arcgis-storymaps/overview)** has a visual editor for combining text, images, and maps. It can use your organization's ArcGIS web maps.
+- **[Google Earth projects](https://www.google.com/earth/outreach/learn/create-a-map-or-story-in-google-earth-web/)** work well for a guided tour with places, photos, and views of the terrain.
 
-## Spreadsheets
+:::tip Use an LLM to adapt a story map template
 
-A spreadsheet is a common way to inspect the attribute table behind an exported dataset. Google Sheets runs in a browser; Excel and LibreOffice Calc are the common desktop options.
+An LLM can help you adapt a Mapbox or MapLibre template, for example by setting up chapters or changing which layers appear as readers scroll. Use made-up data while building and keep community records, sensitive locations, and credentials out of prompts and any files the assistant can access. Have a developer review what the site exposes and what it sends to outside services before connecting real data. See our [guide to responsible LLM usage](/guides/llms-and-ai/guide-responsible-llm-usage/).
 
-Good for:
-
-- Reading and sorting the rows in a CSV export.
-- Fixing attribute values and adding columns.
-- Preparing a CSV for import into another system.
-
-Cannot:
-
-- Open GeoJSON, KML, GeoPackage, or Shapefile as geometry.
-- Store a coordinate reference system or geometry type.
-- Draw or reshape features, check topology, or measure area.
-- Handle large tables or repeatable multi-step cleaning; use [OpenRefine](https://openrefine.org/) for that.
-
-Keep column names and ID columns unchanged when the file will be re-imported.
-
-## When a full GIS is more than the task needs
-
-The distinction that matters is the task. Whether the tool runs on a desktop or in a browser is secondary. A full GIS, desktop or browser, carries layers, attribute tables, and coordinate systems.
-
-| Situation | Better fit | Why |
-|---|---|---|
-| The work is attribute-only: clean values, join labels, inspect a CSV | Spreadsheet or OpenRefine | No geometry to draw, edit, or validate. |
-| The audience only needs to view a finished map | Hosted map: GeoLibre, ArcGIS Online, Google Earth. Static page: qgis2web (QGIS), GeoLibre HTML export, RustGIS Web Map | The viewer avoids a project file and an install. The author still uses the tool and may need an account. |
-| You need to review satellite | Google Earth web | Search for places, view satellite and aerial imagery, and add placemarks, paths, or polygons without setting up a GIS project. |
-| You cannot install software | The browser versions: GeoLibre, RustGIS, ArcGIS Online, Google Earth, geojson.io | Browser access, with the documented limits of each browser version. |
-| You need to inspect, fix, or convert one file | geojson.io | One file and one job; no project or report. |
-
-The table matches the task to the tool. A full GIS is still the right choice when the work needs layers, attribute tables, and coordinate systems; for simpler viewing or annotation, the lighter options are enough.
+:::
 
 ## Advanced work not covered here
 
-While we've covered the basics, full GIS tools can do much more. The list below names common advanced work that this page does not cover.
-
-| Topic | Examples |
-|---|---|
-| Spatial analysis | Buffers, overlays, spatial joins, clipping, dissolve |
-| Raster and terrain | Hillshade, slope, aspect, zonal statistics |
-| Remote sensing | Change detection and imagery time series |
-| Drone photogrammetry | Orthomosaics, DEMs, point clouds |
-| 3D and LiDAR | Point clouds, 3D scenes, extrusion |
-| Topology and validation | Invalid geometry repair, topology rules, overlap checks |
-| Coordinate systems | Reprojection and datum transformations |
-| Network analysis | Routing and service areas |
-| Automation | Model builders, Python, command line |
-| Custom web maps | Building and hosting a map for a website |
-
-Each topic needs its own guide or training; this page does not explain the methods.
+QGIS and ArcGIS Pro also support more involved workflows, often with extensions or other tools. Examples include terrain and raster analysis, remote sensing and change detection, drone imagery processing, LiDAR and 3D, network analysis, topology checks, coordinate transformations, and automated processing. The [QGIS documentation](https://docs.qgis.org/) and [ArcGIS Pro documentation](https://pro.arcgis.com/en/pro-app/latest/help/main/welcome-to-the-arcgis-pro-app-help.htm) cover these in more detail.
 
 :::note For Guardian Connector users
 
-Guardian Connector stores spatial data in PostgreSQL.
+Guardian Connector stores spatial data in PostgreSQL/PostGIS and as GeoJSON files.
 
-- To get data out into a GIS, use [GC Explorer](/reference/gc-toolkit/gc-explorer/), [Superset](/reference/gc-toolkit/superset/), or [File Browser](/reference/gc-toolkit/filebrowser/); see [Use your data in QGIS](/reference/common-workflows/use-your-data-in-qgis/) for the export-and-open steps.
-- To bring data back, use the [GC Dataset Importer](/reference/gc-toolkit/gc-scripts-hub/dataset-importer/) for tables or [File Browser](/reference/gc-toolkit/filebrowser/) for files.
-- For connector-managed tables, see [Clean and re-import a dataset](/reference/common-workflows/cleaning-and-preparing-data/data-cleaning/).
-- Static story maps and static maps can be hosted inside Guardian Connector with [GC HTTP Server](/reference/gc-toolkit/custom-applications/#-gc-http-server).
+- **Use data in a GIS.** Depending on the dataset, start with an export from [GC Explorer](/reference/gc-toolkit/gc-explorer/) or [Superset](/reference/gc-toolkit/superset/), or download an existing GeoJSON file from [File Browser](/reference/gc-toolkit/filebrowser/). See [Use your data in QGIS](/reference/common-workflows/use-your-data-in-qgis/).
+- **Import data into Guardian Connector.** Use the [GC Dataset Importer](/reference/gc-toolkit/gc-scripts-hub/dataset-importer/) to import a supported dataset into the warehouse. Use [File Browser](/reference/gc-toolkit/filebrowser/) to upload a GeoJSON file for file storage. If a connector manages the dataset you're editing, see [Clean and re-import a dataset](/reference/common-workflows/cleaning-and-preparing-data/data-cleaning/).
+- **Host a web map or story map.** Use [GC HTTP Server](/reference/gc-toolkit/custom-applications/#-gc-http-server) to host a static web map or story map, such as a qgis2web export or a site built with a storytelling template.
+
 :::
-
-## Sources
-
-| Tool or project | Key sites |
-|---|---|
-| QGIS | [QGIS page](/reference/companion-applications/qgis/); [QGIS documentation](https://docs.qgis.org/) |
-| GeoLibre | [GeoLibre](https://geolibre.app/); [Repository](https://github.com/opengeos/GeoLibre) |
-| RustGIS | [RustGIS](https://rustgis.app/); [Repository](https://github.com/opengeos/RustGIS) |
-| ArcGIS | [ArcGIS Pro](https://www.esri.com/en-us/arcgis/products/arcgis-pro/overview); [ArcGIS Online](https://www.esri.com/en-us/arcgis/products/arcgis-online/overview) |
-| Google Earth | [Google Earth](https://www.google.com/earth/about/); [Plans](https://mapsplatform.google.com/maps-products/earth/plans/) |
-| geojson.io | [geojson.io](https://geojson.io/); [Repository](https://github.com/mapbox/geojson.io) |
-| OpenRefine | [OpenRefine page](/reference/companion-applications/openrefine/); [OpenRefine](https://openrefine.org/) |

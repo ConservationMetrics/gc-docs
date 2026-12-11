@@ -15,7 +15,7 @@ This workflow only needs GeoJSON track files. If you already have the tracks dow
 
 ## What you need
 
-- [QGIS](/reference/companion-applications/qgis/) installed on your computer
+- [QGIS](/reference/companion-applications/spatial-tools/qgis/) installed on your computer
 - A GeoJSON file with your track (or one file per walk)
 - A walk that goes all the way around the area
 

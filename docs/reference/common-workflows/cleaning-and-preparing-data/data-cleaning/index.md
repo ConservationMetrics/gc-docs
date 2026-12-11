@@ -7,7 +7,7 @@ tags: [itu-3, opu, tsp]
 
 Data cleaning usually happens outside Guardian Connector: you export a copy, clean it in a tool you trust, and bring the cleaned version back. This workflow covers that round trip. It focuses on the Guardian Connector-specific decisions — where to get the data, how to protect record identity, and how to re-import without breaking charts or connector workflows.
 
-For cleaning techniques — duplicates, missing values, typos, data types, outliers — see [Week 4: Data Cleaning](/guides/data-collection/syllabus-data-management-with-kobotoolbox/week-4) in the KoboToolbox Data Management Syllabus. For the tool recommended there, see [OpenRefine](/reference/companion-applications/openrefine/).
+For cleaning techniques — duplicates, missing values, typos, data types, outliers — see [Week 4: Data Cleaning](/guides/data-collection/syllabus-data-management-with-kobotoolbox/week-4) in the KoboToolbox Data Management Syllabus. For the tool recommended there, see [OpenRefine](/reference/companion-applications/data-cleaning/openrefine/).
 
 ## Different ways to work with raw data
 
@@ -83,7 +83,7 @@ Any of these tools can work. Choose the one that fits the data and the skills yo
 
 #### OpenRefine
 
-[OpenRefine](/reference/companion-applications/openrefine/) is built for tabular cleaning. It applies operations across whole columns, makes it easy to spot inconsistent values with facets and clustering, and records every step as a reusable recipe.
+[OpenRefine](/reference/companion-applications/data-cleaning/openrefine/) is built for tabular cleaning. It applies operations across whole columns, makes it easy to spot inconsistent values with facets and clustering, and records every step as a reusable recipe.
 
 The companion page covers installation, the typical workflow, and links to OpenRefine's own documentation. Use it for the tool itself; use this workflow for the Guardian Connector round trip around it.
 
@@ -93,7 +93,7 @@ LibreOffice Calc, Microsoft Excel, or Google Sheets are enough for small dataset
 
 #### QGIS
 
-[QGIS](/reference/companion-applications/qgis/) is the right tool when the cleaning involves geometry, coordinates, or spatial attributes — for example fixing invalid polygons, normalizing place names tied to locations, or checking that points fall inside the expected area. See [Use your data in QGIS](/reference/common-workflows/use-your-data-in-qgis/).
+[QGIS](/reference/companion-applications/spatial-tools/qgis/) is the right tool when the cleaning involves geometry, coordinates, or spatial attributes — for example fixing invalid polygons, normalizing place names tied to locations, or checking that points fall inside the expected area. See [Use your data in QGIS](/reference/common-workflows/use-your-data-in-qgis/).
 
 #### Other tools
 
@@ -240,7 +240,7 @@ The export date identifies which snapshot of the source the clean is based on; t
 
 ## See also
 
-- [OpenRefine](/reference/companion-applications/openrefine/) — tabular cleaning with reusable recipes
+- [OpenRefine](/reference/companion-applications/data-cleaning/openrefine/) — tabular cleaning with reusable recipes
 - [GC Dataset Importer](/reference/gc-toolkit/gc-scripts-hub/dataset-importer/) — Create, Append, Merge, and Sync
 - [File Browser](/reference/gc-toolkit/filebrowser/) — download and upload files
 - [Helpful SQL Queries for Superset](/reference/gc-toolkit/superset/queries) — query-time cleaning recipes

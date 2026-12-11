@@ -13,7 +13,7 @@ Welcome to the Guardian Connector documentation hub! This comprehensive resource
 _Content last revised: <LastRevisedDate />_
 :::
 
-:::tip Another language
+:::tip Another language? Outro idioma? Otro idioma?
 If English is not your first language, use your browser’s translate feature to read these pages in your language.
 :::
 

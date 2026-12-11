@@ -101,7 +101,7 @@ See: [File Browser](/reference/gc-toolkit/filebrowser/) for share links or downl
 
 :::tip
 
-If you uploaded a spatial data file, you can download it here to use in a tool like [QGIS](/reference/companion-applications/qgis/).
+If you uploaded a spatial data file, you can download it here to use in a tool like [QGIS](/reference/companion-applications/spatial-tools/qgis/).
 
 :::
 

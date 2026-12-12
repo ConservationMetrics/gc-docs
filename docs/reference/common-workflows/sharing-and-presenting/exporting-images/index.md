@@ -11,24 +11,27 @@ The catch is that an image is a copy, not a live view. This page covers how to g
 
 ## Image or live link?
 
-| Use an image when... | Share a live link when... |
-| :--- | :--- |
-| You are presenting a slide deck, or preparing a printed report or PDF | The data keeps changing and the audience should see the latest |
-| You are sharing over WhatsApp / Signal or email with people who have no Guardian Connector account | The audience needs to filter, hover for tooltips, or drill into details |
-| You need to show exactly what the data looked like on a given date | The recipients already have access, and a stale copy would be misleading |
-| You are complementing a written narrative with one clear visualization | The data is sensitive and access control matters |
+Images and live links are not mutually exclusive. Many presentations use both: a static image in the deck, and a live link (or QR code) for anyone who wants to explore further.
 
-:::tip
+An image is the better choice when you need:
 
-You can use both if needed: a static image in the deck, and a live link (or QR code) for anyone who wants to explore further.
-:::
+- a file you can drop into a slide deck, a printed report, or a PDF
+- something that works offline, without an account or a connection
+- a fixed snapshot of what the data looked like on a given date
 
+A live link is the better choice when you need:
+
+- the latest data each time the audience opens it
+- filters, tooltips, or drill-down interaction
+- access control, so only people with the right role can see the data
+
+A live link can also work for people without an account if the view is set to **Public**, and a static image can complement a narrative report just as a live dashboard can. The deciding question is whether the audience needs to interact with the data or see it frozen.
 
 ## Superset
 
-In Superset, you can export images for a single chart, for a chart embedded in a dashboard, or for an entire dashboard.
+In [Superset](/reference/gc-toolkit/superset/), you can export images for a single chart, for a chart embedded in a dashboard, or for an entire dashboard.
 
-### A chart in Explore
+### A chart by itself
 
 1. Open the chart and set the filters you want.
 2. Open the **⋮** (more actions) menu in the top right of the chart.
@@ -55,17 +58,18 @@ What you see is what you get. The image is generated from the page as it is curr
 
 ### When you need the data instead
 
-If the goal is to reuse or check the numbers, export the data rather than a picture of it. The same **Download** submenu offers **Export to .CSV** and **Export to Excel**, and Explore adds **Export to .JSON**. The values stay intact, and you can re-chart them, combine them with other data, or verify the figures. A screenshot of a table is rarely useful for that.
+If the goal is to reuse or check the numbers, export the data rather than a picture of it. Depending on where you are, the same menu offers **Export to .CSV**, **Export to Excel**, and, on a chart page, **Export to .JSON**. The values stay intact, and you can re-chart them, combine them with other data, or verify the figures. A screenshot of a table is rarely useful for that.
 
 ## GC Explorer
 
-GC Explorer does not currently have a built-in "export as image" button; its exports are data exports (CSV, GeoJSON, and KML). In the absence of a built-in feature, there are two good ways to get a picture.
+[GC Explorer](/reference/gc-toolkit/gc-explorer/) does not currently have a built-in "export as image" button; its exports are data exports (CSV, GeoJSON, and KML). In the absence of a built-in feature, there are two good ways to get a picture.
 
 ### Take a screenshot of the view
 
 1. Open a view in GC Explorer.
-2. Set the date range and column filters you want.
-3. Use your operating system's screenshot tool. (Some options to do this are described below.) Capture the map together with its legend so the image can be read on its own.
+2. Resize the window until the view is shown clearly; the screenshot will capture exactly what you see.
+3. Set the date range and column filters you want.
+4. Use your operating system's screenshot tool. (Some options to do this are described below.) Capture the map together with its legend so the image can be read on its own.
 
 ### Export the source data and make the map elsewhere
 

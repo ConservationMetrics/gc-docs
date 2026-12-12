@@ -39,6 +39,10 @@ To keep visualization responsive, GC Explorer loads up to a configured row limit
 
 ## 📤 Exporting Data {#exporting-data}
 
+:::tip Need a picture rather than the data?
+GC Explorer exports data, not images. For a static image of a map or dashboard, take a screenshot, or export the data and make the map in QGIS or a different GIS tool. See [Export a chart or dashboard as an image](/reference/common-workflows/sharing-and-presenting/exporting-images/).
+:::
+
 ### Exporting Data from the Map View
 
 GC Explorer allows you to export data directly from the Map View into a variety of formats for use in other tools and workflows.

@@ -79,7 +79,7 @@ If old mining areas are missing from your File Browser, ask your support partner
 
 ## Step 5: Initial analysis in QGIS
 
-Now bring everything together in [QGIS](/reference/companion-applications/qgis/) and add the two numbers every council member asks about: **how close is this to the river, and how close is this to the village?** All Guardian Connector exports arrive in **WGS84 (EPSG:4326)**, the same system GPS uses, so coordinates will match what your devices record.
+Now bring everything together in [QGIS](/reference/companion-applications/spatial-tools/qgis/) and add the two numbers every council member asks about: **how close is this to the river, and how close is this to the village?** All Guardian Connector exports arrive in **WGS84 (EPSG:4326)**, the same system GPS uses, so coordinates will match what your devices record.
 
 ### Load the layers
 

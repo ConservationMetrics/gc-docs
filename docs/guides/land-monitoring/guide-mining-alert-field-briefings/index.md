@@ -37,7 +37,7 @@ This guide is written for the people who **lead the monitoring process**: you sh
 
 New change detection alerts can be pushed to the monitoring team automatically. In a typical Guardian Connector setup, a script in [GC Scripts Hub](/reference/gc-toolkit/gc-scripts-hub/) sends a **WhatsApp message** (via [Twilio](/reference/gc-toolkit/externally-hosted/twilio/)) whenever new alerts are published:
 
-> *X new change detection alert(s) have been published on your alerts dashboard for the date of MONTH YEAR. The following activities have been detected in your region: DESCRIPTION. Visit your alerts dashboard here: <ParamLink template="https://explorer.{alias}.guardianconnector.net/alerts/alerts" paramName="alias" defaultValue="alias">https://explorer.<ParamText paramName="alias" defaultValue="alias" />.guardianconnector.net/alerts/alerts</ParamLink> ...*
+> *X new change detection alert(s) have been published on your alerts dashboard for the date of MONTH YEAR. The following activities have been detected in your region: DESCRIPTION. Visit your alerts dashboard here: <ParamLink template="https://explorer.{alias}.guardianconnector.net/alerts/alerts" paramName="alias" defaultValue="alias">{"https://explorer."}<ParamText paramName="alias" defaultValue="alias" />.guardianconnector.net/alerts/alerts</ParamLink> ...*
 
 How you react to that message depends on your workflow:
 

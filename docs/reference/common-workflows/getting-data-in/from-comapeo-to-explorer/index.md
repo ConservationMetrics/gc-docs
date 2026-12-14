@@ -45,7 +45,7 @@ In summary, you need to:
 
 To exchange data from a project with your Guardian Connector instance, you need to configure your Archive Server within CoMapeo.
     - Go to your Project Settings within CoMapeo.
-    - Add your archive server using the URL of your CoMapeo archive server within Guardian Connector: <ParamLink template="https://comapeo.{alias}.guardianconnector.net/" paramName="alias" defaultValue="alias">https://comapeo.<ParamText paramName="alias" defaultValue="alias" />.guardianconnector.net/</ParamLink>
+    - Add your archive server using the URL of your CoMapeo archive server within Guardian Connector: <ParamLink template="https://comapeo.{alias}.guardianconnector.net/" paramName="alias" defaultValue="alias">{"https://comapeo."}<ParamText paramName="alias" defaultValue="alias" />.guardianconnector.net/</ParamLink>
 
 Once the CoMapeo app confirms that you successfully added your CoMapeo archive server, you can exchange your data with the archive server in the CoMapeo exchange screen.
 
@@ -63,15 +63,15 @@ You need to configure your Windmill script to get your data from the CoMapeo arc
 
 Access your Windmill instance at:
 
-**<ParamLink template="https://windmill.{alias}.guardianconnector.net/" paramName="alias" defaultValue="alias">https://windmill.<ParamText paramName="alias" defaultValue="alias" />.guardianconnector.net/</ParamLink>**
+**<ParamLink template="https://windmill.{alias}.guardianconnector.net/" paramName="alias" defaultValue="alias">{"https://windmill."}<ParamText paramName="alias" defaultValue="alias" />.guardianconnector.net/</ParamLink>**
 
 In Windmill, you will schedule a script to automatically fetch new data from the CoMapeo Archive Server and load it into your data warehouse.
 
 ### Create a Resource for CoMapeo credentials
 
 You will need to set up a **Resource** of type `comapeo_server` with:
-- Server URL: **<ParamLink template="https://comapeo.{alias}.guardianconnector.net/" paramName="alias" defaultValue="alias">https://comapeo.<ParamText paramName="alias" defaultValue="alias" />.guardianconnector.net/</ParamLink>**
-- Server Bearer Token: You can find this token in your Comapeo Archive Server's settings within Caprover in this link: **<ParamLink template="https://captain.{alias}.guardianconnector.net/#/apps/details/comapeo" paramName="alias" defaultValue="alias">https://captain.<ParamText paramName="alias" defaultValue="alias" />.guardianconnector.net/#/apps/details/comapeo</ParamLink>** , in the **App Configs** section, you will find the `SERVER_BEARER_TOKEN` Environment Variable.
+- Server URL: **<ParamLink template="https://comapeo.{alias}.guardianconnector.net/" paramName="alias" defaultValue="alias">{"https://comapeo."}<ParamText paramName="alias" defaultValue="alias" />.guardianconnector.net/</ParamLink>**
+- Server Bearer Token: You can find this token in your Comapeo Archive Server's settings within Caprover in this link: **<ParamLink template="https://captain.{alias}.guardianconnector.net/#/apps/details/comapeo" paramName="alias" defaultValue="alias">{"https://captain."}<ParamText paramName="alias" defaultValue="alias" />.guardianconnector.net/#/apps/details/comapeo</ParamLink>** , in the **App Configs** section, you will find the `SERVER_BEARER_TOKEN` Environment Variable.
 
 ### Create a new schedule
 
@@ -104,7 +104,7 @@ The table name will be in the format: `{db_table_prefix}_{mapeo project name}`.
 
 Access your Explorer instance at:
 
-**<ParamLink template="https://explorer.{alias}.guardianconnector.net/" paramName="alias" defaultValue="alias">https://explorer.<ParamText paramName="alias" defaultValue="alias" />.guardianconnector.net/</ParamLink>**
+**<ParamLink template="https://explorer.{alias}.guardianconnector.net/" paramName="alias" defaultValue="alias">{"https://explorer."}<ParamText paramName="alias" defaultValue="alias" />.guardianconnector.net/</ParamLink>**
 
 :::info
 
@@ -136,7 +136,7 @@ To configure your Explorer view, your user needs to have admin access. You can a
 | **Zoom level** | The zoom level for the map view (0-22). |
 | **Center latitude** | The latitude of the center point for the map view. |
 | **Center longitude** | The longitude of the center point for the map view. |
-| **Base path for media** | This is the URL used to share images and audio files downloaded from CoMapeo. To get this URL, go to your File Browser at **<ParamLink template="https://files.{alias}.guardianconnector.net/" paramName="alias" defaultValue="alias">https://files.<ParamText paramName="alias" defaultValue="alias" />.guardianconnector.net/</ParamLink>**, locate the folder configured in your Windmill instance, and click the **Share** button. Please see the [File Browser: generating share links](/reference/gc-toolkit/filebrowser/#generating-share-links) section for more guidance on how to format the share link for use in GC Explorer. |
+| **Base path for media** | This is the URL used to share images and audio files downloaded from CoMapeo. To get this URL, go to your File Browser at **<ParamLink template="https://files.{alias}.guardianconnector.net/" paramName="alias" defaultValue="alias">{"https://files."}<ParamText paramName="alias" defaultValue="alias" />.guardianconnector.net/</ParamLink>**, locate the folder configured in your Windmill instance, and click the **Share** button. Please see the [File Browser: generating share links](/reference/gc-toolkit/filebrowser/#generating-share-links) section for more guidance on how to format the share link for use in GC Explorer. |
 
 :::info
 

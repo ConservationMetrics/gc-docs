@@ -76,7 +76,7 @@ If the goal is to reuse or check the numbers, export the data rather than a pict
 If you need a print-quality map, a different layout, or more control over styling, do not screenshot the screen. Export the data and open it in a GIS tool:
 
 1. Use the CSV, GeoJSON, or KML export on the Map or Alerts view. Active filters apply to the export; see [Exporting Data](/reference/gc-toolkit/gc-explorer/#exporting-data).
-2. Open the file in [QGIS](/reference/companion-applications/qgis/), following [Use your data in QGIS](/reference/common-workflows/use-your-data-in-qgis/). (Or use a different GIS tool of your choosing.)
+2. Open the file in [QGIS](/reference/companion-applications/spatial-tools/qgis/), following [Use your data in QGIS](/reference/common-workflows/use-your-data-in-qgis/). (Or use a different GIS tool of your choosing.)
 3. Style the map layout, and produce the image for your report from there.
 
 ## Use your operating system's screenshot tool
@@ -105,4 +105,4 @@ A few tips:
 - [Apache Superset](/reference/gc-toolkit/superset/)
 - [GC Explorer: Exporting Data](/reference/gc-toolkit/gc-explorer/#exporting-data)
 - [Use your data in QGIS](/reference/common-workflows/use-your-data-in-qgis/)
-- [QGIS](/reference/companion-applications/qgis/)
+- [QGIS](/reference/companion-applications/spatial-tools/qgis/)

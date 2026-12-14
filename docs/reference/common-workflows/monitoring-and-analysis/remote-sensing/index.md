@@ -38,7 +38,7 @@ Once the scheduled script runs successfully, your change detection data will be 
 
 After your change detection data is processed and stored, configure Guardian Connector Explorer to visualize the alerts and changes.
 
-Access your Explorer instance at: <ParamLink template="https://explorer.{alias}.guardianconnector.net/" paramName="alias" defaultValue="alias">https://explorer.<ParamText paramName="alias" defaultValue="alias" />.guardianconnector.net/</ParamLink>
+Access your Explorer instance at: <ParamLink template="https://explorer.{alias}.guardianconnector.net/" paramName="alias" defaultValue="alias">{"https://explorer."}<ParamText paramName="alias" defaultValue="alias" />.guardianconnector.net/</ParamLink>
 
 ### Configure Change Detection Views
 

@@ -7,11 +7,13 @@ tags: [itu-1, itu-2, itu-3, idm, opu, tsp]
 
 Reference information for common tasks that involve Guardian Connector and related tools.
 
+:::note
 In Guardian Connector, your data can be stored in two forms: as a **table** in the data warehouse, or as a **file** in file storage. Each is viewed, downloaded, and updated differently — see [data warehouse and file storage](/reference/gc-toolkit/#warehouse-and-file-storage).
+:::
 
 ## I want to...
 
-### 📥 Getting data in
+### 📥 Get data in
 
 Uploading a file is a manual step: doing it again, whether one-off or recurrent, takes manual work each time. Connecting a data source sets up a scheduled sync, so the warehouse is updated as the source changes.
 
@@ -20,9 +22,9 @@ Uploading a file is a manual step: doing it again, whether one-off or recurrent,
 | 📄 Add a file | [GC Dataset Importer](/reference/gc-toolkit/gc-scripts-hub/dataset-importer/) — creates a warehouse table and archives the original and transformed file in file storage | [File Browser](/reference/gc-toolkit/filebrowser/) — stores a file as-is without creating a warehouse table |
 | 🔌 Connect a data source | [GC Scripts Hub Data Connectors](/reference/gc-toolkit/gc-scripts-hub/#-data-connectors) — Windmill-based connectors that schedule a sync into the warehouse | [Import from third-party platforms](/reference/common-workflows/getting-data-in/import-from-third-party-platforms/) — setup pattern and walkthroughs |
 
-Walkthroughs: [KoboToolbox → Superset](/reference/common-workflows/from-kobotoolbox-to-superset/), [Survey123 → Superset](/reference/common-workflows/from-survey123-to-superset/), and [CoMapeo → Explorer](/reference/common-workflows/from-comapeo-to-explorer/).
+**Walkthroughs**: [KoboToolbox → Superset](/reference/common-workflows/from-kobotoolbox-to-superset/), [Survey123 → Superset](/reference/common-workflows/from-survey123-to-superset/), and [CoMapeo → Explorer](/reference/common-workflows/from-comapeo-to-explorer/).
 
-### 👀 Viewing data
+### 👀 View data
 
 Use Guardian Connector's online tools to explore data in the browser, or export a copy to view it with external or offline tools.
 
@@ -31,7 +33,7 @@ Use Guardian Connector's online tools to explore data in the browser, or export 
 | 👀 View a table | Online: [Superset](/reference/gc-toolkit/superset/) for filters, charts, and exports; [Windmill Database Manager](https://www.windmill.dev/docs/core_concepts/resources_and_types#database-manager) to inspect rows | Offline/external: export a CSV and open it in a spreadsheet or [OpenRefine](/reference/companion-applications/data-cleaning/openrefine/) |
 | 🗺️ View data on a map | Online: [GC Explorer](/reference/gc-toolkit/gc-explorer/) for interactive maps with pop-ups and media; [Superset](/reference/gc-toolkit/superset/) for chart maps | Offline/external: export GeoJSON and open it in [QGIS](/reference/companion-applications/spatial-tools/qgis/) — see [Use your data in QGIS](/reference/common-workflows/use-your-data-in-qgis/) |
 
-### 🔎 Analysis & monitoring
+### 🔎 Analyze & monitor
 
 | Task | Start with | Also consider |
 | --- | --- | --- |
@@ -42,7 +44,7 @@ Use Guardian Connector's online tools to explore data in the browser, or export 
 | 🛰️ Use change detection alerts | [Remote sensing](/reference/common-workflows/remote-sensing/) | [GC Explorer incidents](/reference/gc-toolkit/gc-explorer/incidents/) |
 | 🎛️ Apply multi-dimensional filters in Superset | [Multi-dimensional filtering](/reference/gc-toolkit/superset/charts/filtering) | [Dashboards for stakeholders](/reference/common-workflows/sharing-and-presenting/dashboards-for-stakeholders/) |
 
-### 🧹 Cleaning & preparing data
+### 🧹 Clean & prepare data
 
 | Task | Start with | Also consider |
 | --- | --- | --- |
@@ -50,7 +52,7 @@ Use Guardian Connector's online tools to explore data in the browser, or export 
 | 🗂️ Keep a raw copy while cleaning CoMapeo observations | [Keep a raw copy while cleaning CoMapeo observations](/reference/common-workflows/cleaning-and-preparing-data/keep-raw-comapeo-observations/) — clean in CoMapeo Desktop and keep each observation's uncleaned version in Guardian Connector | [From CoMapeo to Explorer](/reference/common-workflows/from-comapeo-to-explorer/) |
 | ⬡ Create polygons from walked tracks | [Create polygons from walked tracks](/reference/common-workflows/cleaning-and-preparing-data/create-polygons-from-tracks/) — turn a GPS track into one polygon and get its area in hectares | [QGIS](/reference/companion-applications/spatial-tools/qgis/) |
 
-### 📤 Sharing & presenting
+### 📤 Share & present
 
 | Task | Start with | Also consider |
 | --- | --- | --- |
@@ -58,7 +60,7 @@ Use Guardian Connector's online tools to explore data in the browser, or export 
 | 🖼️ Export a chart or dashboard as an image | [Export a chart or dashboard as an image](/reference/common-workflows/sharing-and-presenting/exporting-images/) | [Superset](/reference/gc-toolkit/superset/) and [GC Explorer](/reference/gc-toolkit/gc-explorer/) |
 | 🌐 Host a custom web experience | [Custom web experiences](/reference/common-workflows/sharing-and-presenting/custom-web-experiences/) | [GC HTTP Server or GC Wildlife Viewer](/reference/gc-toolkit/custom-applications/) |
 
-### ⬇️ Getting data out
+### ⬇️ Get data out
 
 | Task | Start with | Also consider |
 | --- | --- | --- |

@@ -75,7 +75,7 @@
 .navbar__title {
   font-family: var(--ifm-heading-font-family);
   font-size: 1.15rem;
-  font-weight: 500;
+  font-weight: 700;
   color: var(--gc-gray);
   padding-left: 0.75rem;
   border-left: 1px solid var(--gc-stone);

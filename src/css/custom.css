@@ -4,29 +4,97 @@
  * work well for content-centric websites.
  */
 
-/* You can override the default Infima variables here. */
+/*
+ * Guardian Connector visual identity (December 2026).
+ * Brand colors: Sea #036b62, Earth #a34b24, Sun #bfb130, Stone #e2ded7,
+ * logotype gray #58595b. Dark-mode values match gc-home.
+ */
 :root {
-  --ifm-color-primary: #2e8555;
-  --ifm-color-primary-dark: #29784c;
-  --ifm-color-primary-darker: #277148;
-  --ifm-color-primary-darkest: #205d3b;
-  --ifm-color-primary-light: #33925d;
-  --ifm-color-primary-lighter: #359962;
-  --ifm-color-primary-lightest: #3cad6e;
+  --gc-sea: #036b62;
+  --gc-earth: #a34b24;
+  --gc-sun: #bfb130;
+  --gc-stone: #e2ded7;
+  --gc-gray: #58595b;
+
+  --ifm-color-primary: #036b62;
+  --ifm-color-primary-dark: #036058;
+  --ifm-color-primary-darker: #035b53;
+  --ifm-color-primary-darkest: #024b45;
+  --ifm-color-primary-light: #03766c;
+  --ifm-color-primary-lighter: #037b71;
+  --ifm-color-primary-lightest: #048b7f;
+
+  --ifm-font-family-base:
+    "Montserrat", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --ifm-heading-font-family: "Roboto Condensed", var(--ifm-font-family-base);
+  --ifm-heading-font-weight: 700;
+  --ifm-heading-color: var(--gc-gray);
+  --ifm-font-color-base: #202321;
+  --ifm-font-weight-base: 450;
+  --ifm-line-height-base: 1.75;
+
   --ifm-code-font-size: 95%;
   --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
 }
 
 /* For readability concerns, you should choose a lighter palette in dark mode. */
 [data-theme="dark"] {
-  --ifm-color-primary: #25c2a0;
-  --ifm-color-primary-dark: #21af90;
-  --ifm-color-primary-darker: #1fa588;
-  --ifm-color-primary-darkest: #1a8870;
-  --ifm-color-primary-light: #29d5b0;
-  --ifm-color-primary-lighter: #32d8b4;
-  --ifm-color-primary-lightest: #4fddbf;
+  --ifm-color-primary: #70c7bc;
+  --ifm-color-primary-dark: #5abeb2;
+  --ifm-color-primary-darker: #4ebaac;
+  --ifm-color-primary-darkest: #3d9c90;
+  --ifm-color-primary-light: #86d0c6;
+  --ifm-color-primary-lighter: #92d4cc;
+  --ifm-color-primary-lightest: #b3e1db;
+
+  --ifm-background-color: #202321;
+  --ifm-background-surface-color: #292d2b;
+  --ifm-heading-color: var(--gc-stone);
+  --ifm-font-color-base: var(--gc-stone);
+
   --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
+}
+
+/* Footer in brand Sea (Infima's .footer--dark sets its own variables). */
+.footer--dark {
+  --ifm-footer-background-color: var(--gc-sea);
+  --ifm-footer-color: #ffffff;
+  --ifm-footer-link-color: #ffffff;
+  --ifm-footer-link-hover-color: var(--gc-stone);
+}
+
+[data-theme="dark"] .footer--dark {
+  --ifm-footer-background-color: #292d2b;
+  --ifm-footer-link-hover-color: #70c7bc;
+}
+
+/* Brand lockup already reads "Guardian Connector"; the title names the site. */
+.navbar__logo {
+  height: 2.5rem;
+}
+
+.navbar__title {
+  font-family: var(--ifm-heading-font-family);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--gc-gray);
+  padding-left: 0.75rem;
+  border-left: 1px solid var(--gc-stone);
+}
+
+[data-theme="dark"] .navbar__title {
+  color: var(--gc-stone);
+  border-left-color: #4a504c;
+}
+
+/* Montserrat is wide; a touch larger in article text keeps it readable. */
+.markdown {
+  font-size: 1.0625rem;
+}
+
+.navbar__link,
+.menu__link {
+  font-weight: 500;
 }
 
 /* Template highlight styles for light mode */
@@ -130,3 +198,4 @@ article:has(> .theme-doc-markdown) {
   display: block;
   margin-inline: auto;
 }
+

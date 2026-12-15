@@ -9,6 +9,31 @@ const config: Config = {
   tagline: "",
   favicon: "img/favicon.ico",
 
+  headTags: [
+    {
+      tagName: "link",
+      attributes: {
+        rel: "icon",
+        type: "image/svg+xml",
+        href: "/img/guardian-symbol.svg",
+      },
+    },
+    // Preload the Latin brand fonts (see src/css/fonts.css) to reduce font flash.
+    ...[
+      "/fonts/montserrat-latin-wght-normal.woff2",
+      "/fonts/roboto-condensed-latin-wght-normal.woff2",
+    ].map((href) => ({
+      tagName: "link",
+      attributes: {
+        rel: "preload",
+        as: "font",
+        type: "font/woff2",
+        crossorigin: "anonymous",
+        href,
+      },
+    })),
+  ],
+
   // Future flags, see https://docusaurus.io/docs/api/docusaurus-config#future
   future: {
     v4: true, // Improve compatibility with the upcoming Docusaurus v4
@@ -73,7 +98,7 @@ const config: Config = {
           postsPerPage: 10,
         },
         theme: {
-          customCss: "./src/css/custom.css",
+          customCss: ["./src/css/fonts.css", "./src/css/custom.css"],
         },
       } satisfies Preset.Options,
     ],
@@ -82,10 +107,11 @@ const config: Config = {
   themeConfig: {
     image: "img/cmi-social-card.jpg",
     navbar: {
-      title: "Guardian Connector Documentation",
+      title: "Documentation",
       logo: {
-        alt: "Guardian Connector Logo",
-        src: "img/logo.svg",
+        alt: "Guardian Connector",
+        src: "img/guardian-logo.svg",
+        srcDark: "img/guardian-logo-red-symbol-white-text.svg",
       },
       items: [
         {

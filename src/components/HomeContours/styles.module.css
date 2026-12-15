@@ -1,0 +1,46 @@
+.contours {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  z-index: -1;
+  width: min(90vw, 40rem, 80vh);
+  aspect-ratio: 1;
+  background-color: rgb(41 45 43 / 0.12);
+  /* The artwork fades out downward; flip it so it fades upward. */
+  transform: scaleY(-1);
+  mask: url("/img/home-contours.svg") center / contain no-repeat;
+  pointer-events: none;
+}
+
+.contours::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle var(--glow-radius, 130px) at var(--x) var(--y),
+    var(--gc-earth),
+    transparent
+  );
+  opacity: 0;
+  transition: opacity 300ms ease-out;
+}
+
+.contours.illuminated::after {
+  opacity: 0.85;
+  transition-duration: 120ms;
+}
+
+[data-theme="dark"] .contours {
+  background-color: rgb(226 222 215 / 0.12);
+}
+
+[data-theme="dark"] .contours::after {
+  --gc-earth: #e39a76;
+}
+
+@media (min-width: 1536px) {
+  .contours {
+    width: min(48rem, 80vh);
+    --glow-radius: 180px;
+  }
+}

@@ -25,10 +25,12 @@ Reference documentation for the tools and services that make up the Guardian Con
 Reference information for common tasks that involve Guardian Connector and related tools.
 
 **What you'll find:**
-- **Getting data in** — moving data from KoboToolbox, CoMapeo, and third-party platforms into Guardian Connector
-- **Monitoring & analysis** — tracking collection progress, verifying sync, and using change detection alerts
-- **Sharing & presenting** — dashboards for stakeholders and custom web experiences
-- **Getting data out** — exporting to QGIS, spreadsheets, or a full data download
+- **Getting data in** — adding files and connecting data sources
+- **Viewing data** — exploring tables and maps online or with offline and external tools
+- **Analysis & monitoring** — spatial analysis, collection progress, sync checks, and change detection alerts
+- **Cleaning & preparing data** — cleaning and re-importing data, and creating polygons from tracks
+- **Sharing & presenting** — dashboards, image exports, and custom web experiences
+- **Getting data out** — using data in QGIS, downloading tables or filtered views, and full data downloads
 
 **Best for:** Looking up how common tasks are carried out across different parts of the Guardian Connector ecosystem.
 

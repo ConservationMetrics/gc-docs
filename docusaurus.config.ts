@@ -27,7 +27,10 @@ const config: Config = {
 
   onBrokenLinks: "throw",
 
-  plugins: [require.resolve("docusaurus-lunr-search")],
+  plugins: [
+    require.resolve("docusaurus-lunr-search"),
+    "docusaurus-plugin-goatcounter",
+  ],
 
   markdown: {
     mermaid: true,
@@ -80,6 +83,9 @@ const config: Config = {
   ],
 
   themeConfig: {
+    goatcounter: {
+      code: "guardianconnector",
+    },
     image: "img/cmi-social-card.jpg",
     navbar: {
       title: "Guardian Connector Documentation",

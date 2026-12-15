@@ -29,6 +29,9 @@ importers:
       docusaurus-lunr-search:
         specifier: ^3.6.0
         version: 3.6.0(@docusaurus/core@3.10.2(@docusaurus/faster@3.10.2(@docusaurus/types@3.10.2(@swc/core@1.16.18)(acorn@8.15.0)(react-dom@19.1.0(react@19.1.0))(react@19.1.0)))(@mdx-js/react@3.1.0(@types/react@19.1.8)(react@19.1.0))(@rspack/core@1.7.12)(@swc/core@1.16.18)(acorn@8.15.0)(react-dom@19.1.0(react@19.1.0))(react@19.1.0)(typescript@5.6.3))(react-dom@19.1.0(react@19.1.0))(react@19.1.0)
+      docusaurus-plugin-goatcounter:
+        specifier: ^4.0.0
+        version: 4.0.0
       lunr:
         specifier: ^2.3.9
         version: 2.3.9
@@ -3035,6 +3038,10 @@ packages:
       '@docusaurus/core': ^2.0.0-alpha.60 || ^2.0.0 || ^3.0.0
       react: ^16.8.4 || ^17 || ^18 || ^19
       react-dom: ^16.8.4 || ^17 || ^18 || ^19
+
+  docusaurus-plugin-goatcounter@4.0.0:
+    resolution: {integrity: sha512-YJgbriYdruis4N0xutIv1qzoBi7/pe3RwExVvTyRAYLwNyd4oYA119pFSQ92pn6fUUxsffTanDvCT4cT1whSAA==}
+    engines: {node: '>=20'}
 
   dom-converter@0.2.0:
     resolution: {integrity: sha512-gd3ypIPfOMr9h5jIKq8E3sHOTCjeirnl0WK5ZdS1AW0Odt0b1PaWaHdJ4Qk4klv+YB9aJBS7mESXjFoDQPu6DA==}
@@ -10054,6 +10061,8 @@ snapshots:
       to-vfile: 6.1.0
       unified: 9.2.2
       unist-util-is: 4.1.0
+
+  docusaurus-plugin-goatcounter@4.0.0: {}
 
   dom-converter@0.2.0:
     dependencies:

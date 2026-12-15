@@ -1,3 +1,5 @@
+This document is for humans who wish to contribute to `gc-docs`. Guidelines for AI agents are in [AGENTS.md](AGENTS.md).
+
 # Contributor License Agreement
 
 By submitting a pull request to this project, you agree to license your contribution under the terms of the MIT License.

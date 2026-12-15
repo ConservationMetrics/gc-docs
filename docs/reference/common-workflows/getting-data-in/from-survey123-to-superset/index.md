@@ -175,4 +175,4 @@ Your survey data now flows automatically from Survey123 → Windmill → Postgre
 - [From KoboToolbox to Superset](/reference/common-workflows/from-kobotoolbox-to-superset/) — same pattern with KoboToolbox linkage (API key + form ID)
 - [Import from third-party platforms](/reference/common-workflows/getting-data-in/import-from-third-party-platforms/) — overview of other connectors (GBIF, iNaturalist, ArcGIS, and more)
 - [Create dashboards for stakeholders](/reference/common-workflows/sharing-and-presenting/dashboards-for-stakeholders/) — presenting Superset and Explorer views
-- [GC Scripts Hub — Data Connectors](/reference/gc-toolkit/gc-scripts-hub/#-data-connectors) — full connector list, including ArcGIS
+- [GC Scripts Hub — Data Connectors](/reference/gc-toolkit/gc-scripts-hub/connectors/) — full connector list, including ArcGIS

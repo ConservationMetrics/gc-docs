@@ -83,9 +83,10 @@ From the **Schedules** page, create a new schedule with the following parameters
 | **Path** | `f/connectors/comapeo/fetch_data` |
 | **Description** | Optional detailed explanation |
 | **Schedule** | How often the task should run (you can use the "Simplified Builder" UI to easily set the schedule) |
-| **Runnable** | Choose **Script**, then select `f/connectors/comapeo/comapeo_observations` |
+| **Runnable** | Choose **Script**, then select `f/connectors/comapeo/comapeo_pull` (summary: *CoMapeo: Fetch Observations, Tracks, and Categories*) |
 | **comapeo**| The `comapeo_server` resource you previously defined |
-| **db_table_prefix** |  The database table name for the imported data will have this prefix prepended |
+| **comapeo_project_blocklist** | Names of projects to skip, such as training or test projects. Leave empty to fetch every project |
+| **db_table_prefix** | The start of each table name. Leave it as `comapeo` unless you have several archive servers |
 
 Using the `Save` button on the top right to save your schedule.
 
@@ -98,7 +99,7 @@ Using the `Save` button on the top right to save your schedule.
 
 Once your Windmill script is running, you will have your data available in a database table and your CoMapeo files available in your file browser.
 
-The table name will be in the format: `{db_table_prefix}_{mapeo project name}`.
+Each project gets two tables: `{db_table_prefix}_{project name}_observations` and `{db_table_prefix}_{project name}_tracks`. See the [CoMapeo connector](/reference/gc-toolkit/gc-scripts-hub/connectors/comapeo/) page for what each table contains.
 
 ## 3. Data Visualization: Explorer
 

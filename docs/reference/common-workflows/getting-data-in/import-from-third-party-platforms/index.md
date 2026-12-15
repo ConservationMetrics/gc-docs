@@ -15,7 +15,7 @@ Bring community or territorial data from external platforms — such as [GBIF](h
 
 ## Steps
 
-1. **Choose a connector** in GC Scripts Hub under `f/connectors/` (for example `gbif`, `inaturalist`, or `arcgis`). See the [Data Connectors](/reference/gc-toolkit/gc-scripts-hub/#-data-connectors) list for what each one supports.
+1. **Choose a connector** in GC Scripts Hub under `f/connectors/` (for example `gbif`, `inaturalist`, or `arcgis`). See the [Data Connectors](/reference/gc-toolkit/gc-scripts-hub/connectors/) list for what each one supports.
 2. **Create a Resource** in Windmill with the credentials or parameters the connector needs (API keys, project IDs, layer URLs, bounding boxes, and so on). Your Windmill [Admin](/reference/gc-toolkit/gc-scripts-hub/user-roles/#administrator) typically sets this up once per source account.
 3. **Create a Schedule** that runs the connector script on an interval you choose. Name the schedule and path after the source so the Schedules page stays readable.
 4. **Run once** from the schedule's **More options** menu, then open the run logs to confirm success.

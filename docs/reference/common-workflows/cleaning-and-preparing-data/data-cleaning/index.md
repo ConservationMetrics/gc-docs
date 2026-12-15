@@ -175,7 +175,7 @@ There is no Replace goal, and no import removes columns from an existing table. 
 
 If the table is fed by a workflow such as KoboToolbox, CoMapeo, or another connector, the next workflow run can overwrite your cleaned values. Choose one of these approaches:
 
-1. **Fix the data at the source.** Clean submissions, choice labels, or observations in the upstream tool so the next run brings the corrected values in. This is the only option that keeps the source and Guardian Connector in agreement.
+1. **Fix the data at the source.** Clean submissions, choice labels, or observations in the upstream tool so the next run brings the corrected values in. This is the only option that keeps the source and Guardian Connector in agreement. To keep the uncleaned values as well, see [Keep a raw copy while cleaning CoMapeo observations](/reference/common-workflows/cleaning-and-preparing-data/keep-raw-comapeo-observations/).
 2. **Keep the workflow running and create a separate derived dataset.** Use **Create** with a new name, then point your Superset charts and Explorer views at it. This is the safest option when the source keeps changing and the fix is not possible upstream.
 3. **Pause or disable the workflow and treat the table as manually maintained.** Use Merge or Sync on the table itself, then re-enable the workflow when you are ready. See [GC Scripts Hub triggers](/reference/gc-toolkit/gc-scripts-hub/triggers/) for schedules and triggers.
 

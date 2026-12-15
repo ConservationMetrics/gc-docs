@@ -21,6 +21,7 @@ Reference information for common tasks that involve Guardian Connector and relat
 ### Cleaning & preparing data
 
 - [Clean and re-import a dataset](/reference/common-workflows/cleaning-and-preparing-data/data-cleaning/) — get raw data out, clean it, and bring it back without breaking views or connector workflows
+- [Keep a raw copy while cleaning CoMapeo observations](/reference/common-workflows/cleaning-and-preparing-data/keep-raw-comapeo-observations/) — clean in CoMapeo Desktop and keep each observation's uncleaned version in Guardian Connector
 - [Create polygons from walked tracks](/reference/common-workflows/cleaning-and-preparing-data/create-polygons-from-tracks/) — turn a GPS track into one polygon and get its area in hectares
 
 ### Monitoring & analysis

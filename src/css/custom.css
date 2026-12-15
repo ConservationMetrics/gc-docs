@@ -29,9 +29,8 @@
   --ifm-heading-font-family: "Roboto Condensed", var(--ifm-font-family-base);
   --ifm-heading-font-weight: 700;
   --ifm-heading-color: var(--gc-gray);
-  --ifm-font-color-base: #202321;
-  --ifm-font-weight-base: 450;
-  --ifm-line-height-base: 1.75;
+  --ifm-font-color-base: #292d2b;
+  --ifm-line-height-base: 1.7;
 
   --ifm-code-font-size: 95%;
   --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
@@ -76,7 +75,7 @@
 .navbar__title {
   font-family: var(--ifm-heading-font-family);
   font-size: 1.15rem;
-  font-weight: 700;
+  font-weight: 500;
   color: var(--gc-gray);
   padding-left: 0.75rem;
   border-left: 1px solid var(--gc-stone);
@@ -85,11 +84,6 @@
 [data-theme="dark"] .navbar__title {
   color: var(--gc-stone);
   border-left-color: #4a504c;
-}
-
-/* Montserrat is wide; a touch larger in article text keeps it readable. */
-.markdown {
-  font-size: 1.0625rem;
 }
 
 .navbar__link,

@@ -6,7 +6,7 @@ import RawCopyWorkflow from '@site/src/components/RawCopyWorkflow';
 
 # Keep a raw copy while cleaning CoMapeo observations
 
-Some teams prefer to review and correct their observations directly in **CoMapeo Desktop**, because that is where photos, categories, and fields are easiest to check. Those edits sync to the CoMapeo archive server, and Guardian Connector picks them up on its regular schedule. Unless you take extra steps, the version of each observation from before it was cleaned is lost.
+Some teams prefer to review and correct their observations directly in CoMapeo, in particular **CoMapeo Desktop**, because that is where photos, categories, and fields are easiest to check. Those edits sync to the CoMapeo archive server, and Guardian Connector picks them up on its regular schedule. Unless you take extra steps, the version of each observation from before it was cleaned is lost.
 
 This workflow keeps a separate **raw dataset** in Guardian Connector alongside the cleaned one. Before each round of cleaning (sometimes known as "validation"), you import a new export into the raw dataset. The raw dataset adds observations it has not seen before. It keeps the first version it received of every observation it already holds, so edits made in later rounds never overwrite it.
 
@@ -36,6 +36,10 @@ Each cleaning round follows the same three steps:
 Each round starts with a GeoJSON export of the project's observations from CoMapeo Desktop. See the [CoMapeo documentation](https://docs.comapeo.app/) for the export steps.
 
 Export **before you start editing**, once the desktop has received the latest observations from the field devices.
+
+:::note
+Observations are only collected in **CoMapeo Mobile**. You cannot add new observations in CoMapeo Desktop; you use it to review, filter, edit, and export the observations that sync from the field devices.
+:::
 
 In this export, the observation ID is usually a field called `id`. Before the first import, open the file in a text editor or QGIS and confirm which field holds the ID. You will select that field in every later round.
 

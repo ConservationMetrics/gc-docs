@@ -37,11 +37,12 @@ Many presentations use both: Explorer for place-based storytelling, Superset for
 
 ## Presenting considerations
 
-- If possible, use live dashboards presentations over screenshots so the latest submissions appear, and leverage the interactive functionality.
+- If possible, use live dashboard presentations over screenshots so the latest submissions appear, and leverage the interactive functionality. When you need an image for a deck or report, see [Export a chart or dashboard as an image](/reference/common-workflows/sharing-and-presenting/exporting-images/).
 - Agree in advance who may see the instance; Stakeholder accounts should match community data-sharing protocols.
 - For one-off exports after filtering, see [Exporting Data](/reference/gc-toolkit/gc-explorer/#exporting-data) and [Use your data in QGIS](/reference/common-workflows/use-your-data-in-qgis/).
 
 ## Related
 
+- [Export a chart or dashboard as an image](/reference/common-workflows/sharing-and-presenting/exporting-images/)
 - [Useful Superset Charts](/reference/gc-toolkit/superset/charts/)
 - [Custom web experiences](/reference/common-workflows/sharing-and-presenting/custom-web-experiences/)

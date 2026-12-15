@@ -39,6 +39,10 @@ To keep visualization responsive, GC Explorer loads up to a configured row limit
 
 ## 📤 Exporting Data {#exporting-data}
 
+:::tip Need a picture rather than the data?
+GC Explorer exports data, not images. For a static image of a map or dashboard, take a screenshot, or export the data and make the map in QGIS or a different GIS tool. See [Export a chart or dashboard as an image](/reference/common-workflows/sharing-and-presenting/exporting-images/).
+:::
+
 ### Exporting Data from the Map View
 
 GC Explorer allows you to export data directly from the Map View into a variety of formats for use in other tools and workflows.
@@ -154,7 +158,7 @@ Each view card on the GC Explorer home page displays its active **Permission lev
 
 ## ℹ️ Which Version of the App Am I Using?
 
-If you ever need to know which version of GC Explorer you are using — for example, when reporting a problem — open the `/_info` endpoint on the app. Add `/_info` to the end of the Explorer address in your browser (for example, <ParamLink template="https://explorer.{alias}.guardianconnector.net/_info" paramName="alias" defaultValue="alias">https://explorer.<ParamText paramName="alias" defaultValue="alias" />.guardianconnector.net/_info</ParamLink>). You do not need to sign in.
+If you ever need to know which version of GC Explorer you are using — for example, when reporting a problem — open the `/_info` endpoint on the app. Add `/_info` to the end of the Explorer address in your browser (for example, <ParamLink template="https://explorer.{alias}.guardianconnector.net/_info" paramName="alias" defaultValue="alias">{"https://explorer."}<ParamText paramName="alias" defaultValue="alias" />.guardianconnector.net/_info</ParamLink>). You do not need to sign in.
 
 It will look like this:
 

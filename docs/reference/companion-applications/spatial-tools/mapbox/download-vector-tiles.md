@@ -18,7 +18,7 @@ When it runs, the script:
 Use this script when you need vector features from a Mapbox tileset as GeoJSON for analysis, archival, data recovery, or a downstream workflow in Guardian Connector:
 
 - **Recovering data from tilesets** — extract GeoJSON features from a Mapbox tileset when the original source files or Mapbox Dataset are no longer available.
-- **Extracting reference layers** — pull vector features within your territory's bounding box from a Mapbox tileset for use in [QGIS](/reference/companion-applications/qgis/), [GC Explorer](/reference/gc-toolkit/gc-explorer/), or your PostgreSQL data warehouse.
+- **Extracting reference layers** — pull vector features within your territory's bounding box from a Mapbox tileset for use in [QGIS](/reference/companion-applications/spatial-tools/qgis/), [GC Explorer](/reference/gc-toolkit/gc-explorer/), or your PostgreSQL data warehouse.
 - **Preparing data for downstream workflows** — save reconstructed GeoJSON directly to the data lake so other scripts or tools can ingest it.
 
 ### Recommended two-step workflow
@@ -51,7 +51,7 @@ Because vector tiles split geometries along a grid, large polygons or lines that
 
 ## Getting a Mapbox access token
 
-Unlike [Updating a Mapbox Tileset](/reference/gc-toolkit/externally-hosted/mapbox/update-tileset/), this script only needs permission to read vector tiles. A **public access token** (`pk.ey...`) with access to the target tileset is sufficient, though a secret token also works. You can copy or create a token from **Admin > Tokens** in [Mapbox Studio](https://console.mapbox.com/).
+Unlike [Updating a Mapbox Tileset](/reference/companion-applications/spatial-tools/mapbox/update-tileset/), this script only needs permission to read vector tiles. A **public access token** (`pk.ey...`) with access to the target tileset is sufficient, though a secret token also works. You can copy or create a token from **Admin > Tokens** in [Mapbox Studio](https://console.mapbox.com/).
 
 ## Quota guardrails and zoom levels
 

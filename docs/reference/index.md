@@ -25,10 +25,12 @@ Reference documentation for the tools and services that make up the Guardian Con
 Reference information for common tasks that involve Guardian Connector and related tools.
 
 **What you'll find:**
-- **Getting data in** — moving data from KoboToolbox, CoMapeo, and third-party platforms into Guardian Connector
-- **Monitoring & analysis** — tracking collection progress, verifying sync, and using change detection alerts
-- **Sharing & presenting** — dashboards for stakeholders and custom web experiences
-- **Getting data out** — exporting to QGIS, spreadsheets, or a full data download
+- **Getting data in** — adding files and connecting data sources
+- **Viewing data** — exploring tables and maps online or with offline and external tools
+- **Analysis & monitoring** — spatial analysis, collection progress, sync checks, and change detection alerts
+- **Cleaning & preparing data** — cleaning and re-importing data, and creating polygons from tracks
+- **Sharing & presenting** — dashboards, image exports, and custom web experiences
+- **Getting data out** — using data in QGIS, downloading tables or filtered views, and full data downloads
 
 **Best for:** Looking up how common tasks are carried out across different parts of the Guardian Connector ecosystem.
 
@@ -50,8 +52,8 @@ Guardian Connector can connect to many additional tools and data sources through
 Documentation for external applications that are useful alongside Guardian Connector but are not themselves part of the Guardian Connector platform or directly integrated into it.
 
 **What you'll find:**
-- Tools such as [QGIS](/reference/companion-applications/qgis/) for working with spatial data
-- Tools such as [OpenRefine](/reference/companion-applications/openrefine/) for cleaning and restructuring data
+- Tools such as [QGIS](/reference/companion-applications/spatial-tools/qgis/) for working with spatial data
+- Tools such as [OpenRefine](/reference/companion-applications/data-cleaning/openrefine/) for cleaning and restructuring data
 Recommendations for applications that complement Guardian Connector workflows before, after, or outside the platform
 
 **Best for:** Finding tools for specialized tasks such as data cleaning, analysis, mapping, and working with data exported from Guardian Connector.

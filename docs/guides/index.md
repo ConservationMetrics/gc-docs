@@ -30,6 +30,18 @@ A comprehensive 4-week self-paced learning program that takes you from KoboToolb
 
 **Format:** Weekly modules with video tutorials, reading materials, and practical exercises.
 
+### [Capturing and Verifying External Sensor Readings](./data-collection/guide-external-sensor-readings/)
+
+A practical workflow for sensors without digital exports (such as handheld water-quality meters): design a KoboToolbox form that constrains entries to valid numbers and units, photograph the device display so date, time, and units stay auditable, and verify transcriptions before they reach reports.
+
+**What you'll learn:**
+- Constraining form fields (integer vs. decimal, positive/negative ranges, fixed choice lists) with water-monitoring examples
+- Photographing device displays so values, units, and timestamps stay legible
+- Catching errors at three stages: KoboCollect before upload, KoboToolbox review, and Superset outlier spotting
+- How reading + photo records flow into Guardian Connector views and summary reports
+
+**Format:** Single-page guide with a worked KoboToolbox example and a YSI ProDSS field photo.
+
 ### [Camera Traps: Deployment and Collecting Data](./biodiversity/guide-camera-trap-deployment/)
 
 A practical guide for documenting camera trap deployments, maintenance, and retrievals. Includes a field protocol for preparing equipment, deploying and servicing cameras, and processing SD cards. Designed to help communities keep a reliable record of which camera was placed where, during what period, and under what conditions — so later imagery can still be mapped, compared, and reused.

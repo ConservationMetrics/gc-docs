@@ -26,12 +26,27 @@ The [GC Explorer](./gc-explorer/) is a web-based data visualization tool that tr
 
 [File Browser](./filebrowser/) is a web-based file manager that allows users to browse, upload, download, and manage files stored within their Guardian Connector instance.
 
-### 🗄️ Private Data Warehouse and File Storage
+### 🗄️ Private Data Warehouse and File Storage {#warehouse-and-file-storage}
 
 Guardian Connector provides a secure, dedicated data store for each community organization, using a PostgreSQL relational database and private file storage. Organizations retain ownership and control over their information, including who can access it, how it is used, and where it is stored. Data is kept separate from that of other Guardian Connector servers.
 
 :::note
 The private data warehouse and file storage do not have their own user-facing interface. Instead, other Guardian Connector applications provide access to them. For example, GC Explorer and Superset can load data from the data warehouse, File Browser provides access to stored files, and Windmill can read from and write to both.
+:::
+
+Datasets can live in Guardian Connector as a **table in the data warehouse**, as a **file in file storage** (also called the data lake), or both. For example, the [GC Dataset Importer](/reference/gc-toolkit/gc-scripts-hub/dataset-importer/) turns an uploaded file into a warehouse table and also keeps the original file in the data lake. Knowing which form you are working with determines where to view it, how to download it, and how changes get back in.
+
+|  | Data warehouse | File storage (data lake) |
+| --- | --- | --- |
+| **What it holds** | Structured tables queried and written by Guardian Connector apps and connectors. | Files as uploaded: datasets, exports, media, and static site assets. |
+| **Where to view it** | [GC Explorer](/reference/gc-toolkit/gc-explorer/) for maps and galleries, [Superset](/reference/gc-toolkit/superset/) for tables and charts, or [Windmill Database Manager](https://www.windmill.dev/docs/core_concepts/resources_and_types#database-manager) to inspect rows. | [File Browser](/reference/gc-toolkit/filebrowser/) to browse files. For spatial files, download them and open them in [QGIS](/reference/companion-applications/spatial-tools/qgis/). |
+| **How to download it** | Export filtered or full results from [GC Explorer](/reference/gc-toolkit/gc-explorer/#exporting-data) or [Superset](/reference/gc-toolkit/superset/), or run an export script from [GC Scripts Hub](/reference/gc-toolkit/gc-scripts-hub/). | Download files directly from [File Browser](/reference/gc-toolkit/filebrowser/). |
+| **How to add or change it** | Import a file with the [GC Dataset Importer](/reference/gc-toolkit/gc-scripts-hub/dataset-importer/), connect a source with a [GC Scripts Hub](/reference/gc-toolkit/gc-scripts-hub/) connector, or replace a table through [clean and re-import](/reference/common-workflows/cleaning-and-preparing-data/data-cleaning/). | Upload files through [File Browser](/reference/gc-toolkit/filebrowser/). |
+| **How other tools use it** | Apps query the warehouse directly. For local analysis or editing, export a copy first — see [Use your data in QGIS](/reference/common-workflows/use-your-data-in-qgis/). | Apps and scripts read files from the data lake, and [GC HTTP Server](/reference/gc-toolkit/custom-applications/#-gc-http-server) can serve a folder to the web. |
+
+:::tip Where to start
+- To add a file to Guardian Connector, decide whether you need a queryable table ([GC Dataset Importer](/reference/gc-toolkit/gc-scripts-hub/dataset-importer/)) or a stored file ([File Browser](/reference/gc-toolkit/filebrowser/)).
+- For common tasks that combine these tools, see [Common Workflows](/reference/common-workflows/).
 :::
 
 ### 🔧 Custom Applications
@@ -43,5 +58,5 @@ Additional tools can be added to a Guardian Connector instance as needed. For ex
 Guardian Connector also relies on several third-party services that are not hosted as part of the Guardian Connector infrastructure but provide additional functionality to the platform:
 
 - [Auth0](./externally-hosted/auth0/) - Authentication and authorization platform
-- [Mapbox](./externally-hosted/mapbox/) - Mapping and geospatial data visualization platform
+- [Mapbox](/reference/companion-applications/spatial-tools/mapbox/) - Mapping and geospatial data visualization platform
 - [Twilio](./externally-hosted/twilio/) - SMS and voice communication platform

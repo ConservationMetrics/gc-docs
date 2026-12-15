@@ -193,3 +193,81 @@ article:has(> .theme-doc-markdown) {
   margin-inline: auto;
 }
 
+
+/*
+ * Callouts in brand colors: note = Stone, info = Sea, tip = Sun,
+ * warning/caution = Earth, danger = gc-home's error red. Flat, like gc-home.
+ */
+.theme-admonition {
+  --ifm-alert-shadow: none;
+}
+
+.theme-admonition.alert--secondary {
+  --ifm-alert-background-color: #f5f3ef;
+  --ifm-alert-background-color-highlight: rgb(88 89 91 / 0.12);
+  --ifm-alert-foreground-color: #292d2b;
+  --ifm-alert-border-color: var(--gc-gray);
+}
+
+.theme-admonition.alert--info {
+  --ifm-alert-background-color: #e8f1f0;
+  --ifm-alert-background-color-highlight: rgb(3 107 98 / 0.12);
+  --ifm-alert-foreground-color: #023f3a;
+  --ifm-alert-border-color: var(--gc-sea);
+}
+
+.theme-admonition.alert--success {
+  --ifm-alert-background-color: #f8f6e4;
+  --ifm-alert-background-color-highlight: rgb(191 177 48 / 0.18);
+  --ifm-alert-foreground-color: #3d380d;
+  --ifm-alert-border-color: var(--gc-sun);
+}
+
+.theme-admonition.alert--warning {
+  --ifm-alert-background-color: #f7ece6;
+  --ifm-alert-background-color-highlight: rgb(163 75 36 / 0.12);
+  --ifm-alert-foreground-color: #4a220f;
+  --ifm-alert-border-color: var(--gc-earth);
+}
+
+.theme-admonition.alert--danger {
+  --ifm-alert-background-color: #f9e8e8;
+  --ifm-alert-background-color-highlight: rgb(186 52 52 / 0.12);
+  --ifm-alert-foreground-color: #4b1515;
+  --ifm-alert-border-color: #ba3434;
+}
+
+[data-theme="dark"] .theme-admonition.alert--secondary {
+  --ifm-alert-background-color: #292d2b;
+  --ifm-alert-background-color-highlight: rgb(226 222 215 / 0.12);
+  --ifm-alert-foreground-color: var(--gc-stone);
+  --ifm-alert-border-color: #8a8c8e;
+}
+
+[data-theme="dark"] .theme-admonition.alert--info {
+  --ifm-alert-background-color: #15302d;
+  --ifm-alert-background-color-highlight: rgb(112 199 188 / 0.15);
+  --ifm-alert-foreground-color: #d6efeb;
+  --ifm-alert-border-color: #70c7bc;
+}
+
+[data-theme="dark"] .theme-admonition.alert--success {
+  --ifm-alert-background-color: #2d2b15;
+  --ifm-alert-background-color-highlight: rgb(213 200 78 / 0.15);
+  --ifm-alert-foreground-color: #f0ebcc;
+  --ifm-alert-border-color: #d5c84e;
+}
+
+[data-theme="dark"] .theme-admonition.alert--warning {
+  --ifm-alert-background-color: #38231a;
+  --ifm-alert-background-color-highlight: rgb(227 154 118 / 0.15);
+  --ifm-alert-foreground-color: #f4ddd1;
+  --ifm-alert-border-color: #e39a76;
+}
+
+[data-theme="dark"] .theme-admonition.alert--danger {
+  --ifm-alert-background-color: #3b1d1d;
+  --ifm-alert-background-color-highlight: rgb(229 115 115 / 0.15);
+  --ifm-alert-foreground-color: #f6d6d6;
+  --ifm-alert-border-color: #e57373;
+}

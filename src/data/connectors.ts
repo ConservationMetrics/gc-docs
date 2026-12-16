@@ -196,7 +196,7 @@ export const connectors: Connector[] = [
     credentials: 'api-key',
     ownership: 'own',
     explorerViews: ['map', 'gallery'],
-    scripts: ['f/connectors/comapeo/comapeo_pull'],
+    scripts: ['f/connectors/comapeo/comapeo_pull', 'f/flows/comapeo_pull_notify'],
     upstream: 'https://comapeo.app/',
     page: `${CONNECTORS_PAGE}/comapeo/`,
     source: `${GITHUB}/comapeo`,

@@ -45,6 +45,8 @@ Your data stays yours, and you can take all of it with you at any time. The expo
 
 The **Alerts: Download, Post, and Notify** flow does all three in one run: it fetches new alerts, posts them to CoMapeo, and announces them on WhatsApp. See [Proprietary alerts](/reference/gc-toolkit/gc-scripts-hub/connectors/proprietary-alerts/#flow).
 
+The **CoMapeo: Fetch Observations and Notify** flow fetches CoMapeo data and sends a WhatsApp message when new observations arrive for a project, optionally for one category only. See [CoMapeo](/reference/gc-toolkit/gc-scripts-hub/connectors/comapeo/#notify).
+
 ## 🏷️ Local Contexts Labels
 
 Guardian Connector can store your community's [Local Contexts](https://localcontexts.org/) Traditional Knowledge (TK) and Biocultural (BC) Labels and apply them to datasets, so the rules for using the data travel with it. See the [Local Contexts guide](/guides/data-sovereignty/guide-local-contexts/).

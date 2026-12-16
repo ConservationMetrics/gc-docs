@@ -20,6 +20,28 @@ The following message is sent when new change detection alerts are detected in a
 
 > `${total_alerts} new change detection alert(s) have been published on your alerts dashboard for the date of ${month_year}. The following activities have been detected in your region: ${description_alerts}. Visit your alerts dashboard here: https://explorer.${community_alias}.guardianconnector.net/alerts/alerts. If you are using CoMapeo with an archive server enabled, you can receive the alerts by synchronizing.`
 
+### New records {#new-records}
+
+A second message tells people that new records were written to a dataset, for example new CoMapeo observations. The [CoMapeo: Fetch Observations and Notify](/reference/gc-toolkit/gc-scripts-hub/connectors/comapeo/#notify) flow sends it.
+
+Its content template has a single variable, `{{1}}`, between a fixed header and footer:
+
+```
+NOTIFICATION:
+
+{{1}}
+
+[Sent by Conservation Metrics, Inc.]
+```
+
+GC Scripts Hub writes the whole sentence for `{{1}}`, so one approved template works for every language. The flow's **language** setting chooses English, Español, Português, Nederlands, Swahili, or Thai. The header and footer are part of the template, so they stay in English. For example:
+
+> 3 new observations were written to *comapeo_forest_patrol_observations*. Categories: Camp, Water Source. View them here: https://explorer.yourcommunity.guardianconnector.net/map/comapeo_forest_patrol_observations
+
+> 1 observación nueva fue escrita en *comapeo_forest_patrol_observations*. Categoría: Camp. Consúltala aquí: https://explorer.yourcommunity.guardianconnector.net/map/comapeo_forest_patrol_observations
+
+Category names appear as they are named in CoMapeo. Use a separate Twilio Resource for this template, not the one for change detection alerts, because the Content SID is different.
+
 ## Getting Started
 
 1. Create a Twilio organization at [twilio.com](https://www.twilio.com/)

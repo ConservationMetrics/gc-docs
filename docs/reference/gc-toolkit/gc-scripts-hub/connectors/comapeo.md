@@ -67,7 +67,31 @@ You need:
 
 ### Check that everything synced
 
-Each run reports how many projects it found, how many observations it imported for each, and any attachments it couldn't download. Missing attachments usually mean a photo or recording hasn't reached the archive server yet. See [Verify CoMapeo sync](/reference/common-workflows/monitoring-and-analysis/verify-comapeo-sync/).
+Each run reports how many projects it found, how many observations it imported for each, how many of those observations are new, and any attachments it couldn't download. Missing attachments usually mean a photo or recording hasn't reached the archive server yet. See [Verify CoMapeo sync](/reference/common-workflows/monitoring-and-analysis/verify-comapeo-sync/).
+
+### Get a WhatsApp message when new observations arrive {#notify}
+
+The **CoMapeo: Fetch Observations and Notify** flow (`f/flows/comapeo_pull_notify`) fetches from the archive server like the script above, then sends a WhatsApp message through [Twilio](/reference/gc-toolkit/externally-hosted/twilio/) when new observations were written for one project:
+
+> NOTIFICATION:
+>
+> 3 new observations were written to *comapeo_forest_patrol_observations*. Categories: Camp, Water Source. View them here: https://explorer.yourcommunity.guardianconnector.net/map/comapeo_forest_patrol_observations
+>
+> [Sent by Conservation Metrics, Inc.]
+
+An observation counts as new the first time it reaches Guardian Connector. Observations that are fetched again, edited, or deleted don't trigger a message.
+
+To set it up, schedule the flow **instead of** the fetch script, so the data isn't fetched twice. Fill in the same fields as for the script, plus:
+
+| Field | What to enter |
+| --- | --- |
+| **comapeo_project_name** | The project to send messages about, as it is named in CoMapeo. For more than one project, set up one flow per project. |
+| **category** | Optional. Only send a message when there are new observations in this category, such as `Threat`. Leave empty for every category. |
+| **language** | The language of the message: English, Español, Português, Nederlands, Swahili, or Thai. |
+| **instance_slug** | Your community's name in the Guardian Connector web address, used for the GC Explorer link. Without it, the message has no link. |
+| **twilio_message_template** | The Twilio Resource for dataset update messages. This is not the same Resource as for change detection alerts. See [Twilio](/reference/gc-toolkit/externally-hosted/twilio/#new-records). |
+
+No message is sent when there are no new observations. **Missing attachments don't stop the flow**: people are told about new observations right away, and the photos and audio follow on a later run. Because the run still succeeds, a failed run won't warn you about missing media. Check `attachments_failed` in the fetch step's result instead. See [Verify CoMapeo sync](/reference/common-workflows/monitoring-and-analysis/verify-comapeo-sync/).
 
 ## 📤 Post alerts {#post-alerts}
 
@@ -92,6 +116,7 @@ For proprietary alerts, the **Alerts: Download, Post, and Notify** flow runs thi
 
 - **All projects, unless you exclude them.** New projects on the archive server are fetched automatically. Add training and test projects to the blocklist.
 - **Photos and audio only arrive once they reach the archive server.** If a device hasn't finished syncing its media, the observation arrives without them. A later run picks them up.
+- **WhatsApp messages cover one project per flow.** The fetch still copies every project, but the notify flow only sends messages about the project you name.
 
 ## 🧰 Troubleshooting
 

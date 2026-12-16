@@ -4,29 +4,93 @@
  * work well for content-centric websites.
  */
 
-/* You can override the default Infima variables here. */
+/*
+ * Guardian Connector visual identity (December 2026).
+ * Brand colors: Sea #036b62, Earth #a34b24, Sun #bfb130, Stone #e2ded7,
+ * logotype gray #58595b. Dark-mode values match gc-home.
+ */
 :root {
-  --ifm-color-primary: #2e8555;
-  --ifm-color-primary-dark: #29784c;
-  --ifm-color-primary-darker: #277148;
-  --ifm-color-primary-darkest: #205d3b;
-  --ifm-color-primary-light: #33925d;
-  --ifm-color-primary-lighter: #359962;
-  --ifm-color-primary-lightest: #3cad6e;
+  --gc-sea: #036b62;
+  --gc-earth: #a34b24;
+  --gc-sun: #bfb130;
+  --gc-stone: #e2ded7;
+  --gc-gray: #58595b;
+
+  --ifm-color-primary: #036b62;
+  --ifm-color-primary-dark: #036058;
+  --ifm-color-primary-darker: #035b53;
+  --ifm-color-primary-darkest: #024b45;
+  --ifm-color-primary-light: #03766c;
+  --ifm-color-primary-lighter: #037b71;
+  --ifm-color-primary-lightest: #048b7f;
+
+  --ifm-font-family-base:
+    "Montserrat", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --ifm-heading-font-family: "Roboto Condensed", var(--ifm-font-family-base);
+  --ifm-heading-font-weight: 700;
+  /* Montserrat reads light at 400; matches gc-home. */
+  --ifm-font-weight-normal: 425;
+  --ifm-heading-color: var(--gc-gray);
+  --ifm-font-color-base: #292d2b;
+  --ifm-line-height-base: 1.7;
+
   --ifm-code-font-size: 95%;
   --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
 }
 
 /* For readability concerns, you should choose a lighter palette in dark mode. */
 [data-theme="dark"] {
-  --ifm-color-primary: #25c2a0;
-  --ifm-color-primary-dark: #21af90;
-  --ifm-color-primary-darker: #1fa588;
-  --ifm-color-primary-darkest: #1a8870;
-  --ifm-color-primary-light: #29d5b0;
-  --ifm-color-primary-lighter: #32d8b4;
-  --ifm-color-primary-lightest: #4fddbf;
+  --ifm-color-primary: #70c7bc;
+  --ifm-color-primary-dark: #5abeb2;
+  --ifm-color-primary-darker: #4ebaac;
+  --ifm-color-primary-darkest: #3d9c90;
+  --ifm-color-primary-light: #86d0c6;
+  --ifm-color-primary-lighter: #92d4cc;
+  --ifm-color-primary-lightest: #b3e1db;
+
+  --ifm-background-color: #202321;
+  --ifm-background-surface-color: #292d2b;
+  --ifm-heading-color: var(--gc-stone);
+  --ifm-font-color-base: var(--gc-stone);
+
   --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
+}
+
+/* Footer in brand Sea (Infima's .footer--dark sets its own variables). */
+.footer--dark {
+  --ifm-footer-background-color: var(--gc-sea);
+  --ifm-footer-color: #ffffff;
+  --ifm-footer-link-color: #ffffff;
+  --ifm-footer-link-hover-color: var(--gc-stone);
+}
+
+[data-theme="dark"] .footer--dark {
+  --ifm-footer-background-color: #292d2b;
+  --ifm-footer-link-hover-color: #70c7bc;
+}
+
+/* Brand lockup already reads "Guardian Connector"; the title names the site. */
+.navbar__logo {
+  height: 2.5rem;
+}
+
+.navbar__title {
+  font-family: var(--ifm-heading-font-family);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--gc-gray);
+  padding-left: 0.75rem;
+  border-left: 1px solid var(--gc-stone);
+}
+
+[data-theme="dark"] .navbar__title {
+  color: var(--gc-stone);
+  border-left-color: #4a504c;
+}
+
+.navbar__link,
+.menu__link {
+  font-weight: 500;
 }
 
 /* Template highlight styles for light mode */
@@ -129,4 +193,83 @@ article:has(> .theme-doc-markdown) {
 .center-diagram .docusaurus-mermaid-container > svg {
   display: block;
   margin-inline: auto;
+}
+
+
+/*
+ * Callouts in brand colors: note = Stone, info = Sea, tip = Sun,
+ * warning/caution = Earth, danger = gc-home's error red. Flat, like gc-home.
+ */
+.theme-admonition {
+  --ifm-alert-shadow: none;
+}
+
+.theme-admonition.alert--secondary {
+  --ifm-alert-background-color: #f5f3ef;
+  --ifm-alert-background-color-highlight: rgb(88 89 91 / 0.12);
+  --ifm-alert-foreground-color: #292d2b;
+  --ifm-alert-border-color: var(--gc-gray);
+}
+
+.theme-admonition.alert--info {
+  --ifm-alert-background-color: #e8f1f0;
+  --ifm-alert-background-color-highlight: rgb(3 107 98 / 0.12);
+  --ifm-alert-foreground-color: #023f3a;
+  --ifm-alert-border-color: var(--gc-sea);
+}
+
+.theme-admonition.alert--success {
+  --ifm-alert-background-color: #f8f6e4;
+  --ifm-alert-background-color-highlight: rgb(191 177 48 / 0.18);
+  --ifm-alert-foreground-color: #3d380d;
+  --ifm-alert-border-color: var(--gc-sun);
+}
+
+.theme-admonition.alert--warning {
+  --ifm-alert-background-color: #f7ece6;
+  --ifm-alert-background-color-highlight: rgb(163 75 36 / 0.12);
+  --ifm-alert-foreground-color: #4a220f;
+  --ifm-alert-border-color: var(--gc-earth);
+}
+
+.theme-admonition.alert--danger {
+  --ifm-alert-background-color: #f9e8e8;
+  --ifm-alert-background-color-highlight: rgb(186 52 52 / 0.12);
+  --ifm-alert-foreground-color: #4b1515;
+  --ifm-alert-border-color: #ba3434;
+}
+
+[data-theme="dark"] .theme-admonition.alert--secondary {
+  --ifm-alert-background-color: #292d2b;
+  --ifm-alert-background-color-highlight: rgb(226 222 215 / 0.12);
+  --ifm-alert-foreground-color: var(--gc-stone);
+  --ifm-alert-border-color: #8a8c8e;
+}
+
+[data-theme="dark"] .theme-admonition.alert--info {
+  --ifm-alert-background-color: #15302d;
+  --ifm-alert-background-color-highlight: rgb(112 199 188 / 0.15);
+  --ifm-alert-foreground-color: #d6efeb;
+  --ifm-alert-border-color: #70c7bc;
+}
+
+[data-theme="dark"] .theme-admonition.alert--success {
+  --ifm-alert-background-color: #2d2b15;
+  --ifm-alert-background-color-highlight: rgb(213 200 78 / 0.15);
+  --ifm-alert-foreground-color: #f0ebcc;
+  --ifm-alert-border-color: #d5c84e;
+}
+
+[data-theme="dark"] .theme-admonition.alert--warning {
+  --ifm-alert-background-color: #38231a;
+  --ifm-alert-background-color-highlight: rgb(227 154 118 / 0.15);
+  --ifm-alert-foreground-color: #f4ddd1;
+  --ifm-alert-border-color: #e39a76;
+}
+
+[data-theme="dark"] .theme-admonition.alert--danger {
+  --ifm-alert-background-color: #3b1d1d;
+  --ifm-alert-background-color-highlight: rgb(229 115 115 / 0.15);
+  --ifm-alert-foreground-color: #f6d6d6;
+  --ifm-alert-border-color: #e57373;
 }

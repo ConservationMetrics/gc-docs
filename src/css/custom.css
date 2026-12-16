@@ -28,6 +28,8 @@
     "Montserrat", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --ifm-heading-font-family: "Roboto Condensed", var(--ifm-font-family-base);
   --ifm-heading-font-weight: 700;
+  /* Montserrat reads light at 400; matches gc-home. */
+  --ifm-font-weight-normal: 425;
   --ifm-heading-color: var(--gc-gray);
   --ifm-font-color-base: #292d2b;
   --ifm-line-height-base: 1.7;

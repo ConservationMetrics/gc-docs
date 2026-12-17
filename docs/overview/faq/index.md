@@ -54,7 +54,7 @@ Guardian Connector does not aim to replace all of these capabilities or become a
 - **Indigenous Guardianship as a primary use case**, including territorial, biodiversity, and community monitoring.
 - **Indigenous Data Sovereignty as a core design principle**, rather than an additional governance layer.
 - **An open-source and self-hostable architecture**, designed to support community-owned infrastructure and avoid dependence on a proprietary Guardian Connector license.
-- **An integration-first approach**, allowing organizations to continue using tools such as CoMapeo, KoboToolbox, Timelapse, QGIS, and other systems that already meet their needs.
+- **An integration-first approach**, allowing organizations to continue using tools such as CoMapeo, KoboToolbox, Timelapse, QGIS, and other systems that already meet their needs. See the [Data Connectors catalog](/reference/gc-toolkit/gc-scripts-hub/connectors/) for the tools Guardian Connector connects to.
 - **A shared environment for diverse forms of data**, including spatial data, surveys, monitoring observations, media, biodiversity data, alerts, and files.
 - **Different levels of community operation**, allowing organizational users to manage increasingly complex parts of the system while technical support partners assist where needed.
 

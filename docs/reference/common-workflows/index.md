@@ -20,7 +20,7 @@ Uploading a file is a manual step: doing it again, whether one-off or recurrent,
 | Task | Start with | Also consider |
 | --- | --- | --- |
 | 📄 Add a file | [GC Dataset Importer](/reference/gc-toolkit/gc-scripts-hub/dataset-importer/) — creates a warehouse table and archives the original and transformed file in file storage | [File Browser](/reference/gc-toolkit/filebrowser/) — stores a file as-is without creating a warehouse table |
-| 🔌 Connect a data source | [GC Scripts Hub Data Connectors](/reference/gc-toolkit/gc-scripts-hub/#-data-connectors) — Windmill-based connectors that schedule a sync into the warehouse | [Import from third-party platforms](/reference/common-workflows/getting-data-in/import-from-third-party-platforms/) — setup pattern and walkthroughs |
+| 🔌 Connect a data source | [GC Scripts Hub Data Connectors](/reference/gc-toolkit/gc-scripts-hub/connectors/) — Windmill-based connectors that schedule a sync into the warehouse | [Import from third-party platforms](/reference/common-workflows/getting-data-in/import-from-third-party-platforms/) — setup pattern and walkthroughs |
 
 **Walkthroughs**: [KoboToolbox → Superset](/reference/common-workflows/from-kobotoolbox-to-superset/), [Survey123 → Superset](/reference/common-workflows/from-survey123-to-superset/), and [CoMapeo → Explorer](/reference/common-workflows/from-comapeo-to-explorer/).
 

@@ -33,6 +33,12 @@ The missing-attachments GeoJSON is written only when there are failures. A later
 
 :::
 
+:::note CoMapeo: Fetch Observations and Notify
+
+If you schedule the [notify flow](/reference/gc-toolkit/gc-scripts-hub/connectors/comapeo/#notify) instead of the script, missing attachments do **not** fail the run, so that people are notified about new observations right away. The run shows as successful. To check the sync, open the result of the flow's fetch step and look at `attachments_failed` for each project. A sync is complete when that value is `0`. The missing-attachments GeoJSON is written the same way as above.
+
+:::
+
 ## Related
 
 - [CoMapeo integration](/reference/core-integrations/comapeo/) — Archive Server role and sync statistics

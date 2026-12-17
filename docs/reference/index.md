@@ -7,6 +7,10 @@ tags: [itu-2, itu-3, idm, opu, tsp]
 
 This reference section documents the components, concepts, integrations, and technical conventions that make up Guardian Connector. It is intended as a place to look up how different parts of the platform work, how they relate to one another, and the terminology and structures used throughout the system.
 
+:::info Looking for our data connectors?
+Guardian Connector connects to KoboToolbox, ODK, CoMapeo, SMART, Global Nature Watch, GBIF, iNaturalist and many more tools. Browse them all in the [Data Connectors catalog](/reference/gc-toolkit/gc-scripts-hub/connectors/).
+:::
+
 ## Reference Sections
 
 ### 📋 **[Guardian Connector Toolkit](./gc-toolkit/)**
@@ -16,7 +20,7 @@ Reference documentation for the tools and services that make up the Guardian Con
 **What you'll find:**
 - Documentation for [GC Scripts Hub](/reference/gc-toolkit/gc-scripts-hub/), [GC Explorer](/reference/gc-toolkit/gc-explorer/), [Apache Superset](/reference/gc-toolkit/superset/), [FileBrowser](/reference/gc-toolkit/filebrowser/), and other components of the Guardian Connector stack
 - Information on how Guardian Connector uses external services such as Mapbox and Auth0
-- Details on the broader range of data sources and applications that can be connected to Guardian Connector through GC Scripts Hub
+- The [Data Connectors catalog](/reference/gc-toolkit/gc-scripts-hub/connectors/): every data source and application that can be connected to Guardian Connector through GC Scripts Hub
 
 **Best for:** Understanding the Guardian Connector platform, its individual components, and how they work together.
 

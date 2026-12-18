@@ -40,6 +40,7 @@ _These are not official KoboToolbox documentation, but rather documentation that
 
 * For best practices, lessons learned, and usage tips, see the [KoboToolbox Best Practices and Usage Tips](./best-practices.md).
 * For common issues and solutions, see the [KoboToolbox Troubleshooting Guide](./troubleshooting.md).
+* For changing a form that is already collecting data, see [Update live forms without breaking existing data](/reference/common-workflows/update-live-forms/).
 
 
 ## Templates

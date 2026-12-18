@@ -10,7 +10,7 @@ This page compares five commonly used tools for field data collection: **CoMapeo
 
 The intent is simply to give a snapshot of some of the most commonly asked questions and considerations that come to bear when evaluating these applications for your use case. It does not cover every available data collection application, nor every criterion that may be used to evaluate them.
 
-See [other field data collection tools](#other-field-data-collection-tools) for more options used by Indigenous community organizations and [additional resources](#additional-resources) for other comparisons.
+See [other field data collection tools](#other-field-data-collection-tools) for more options used by Indigenous community organizations and [additional resources](#additional-resources) for other comparisons. Once collection is underway, changing a live form has different consequences in each tool; see [Update live forms without breaking existing data](/reference/common-workflows/update-live-forms/).
 
 :::warning Content may become stale over time
 This page was last updated in December 2026. App features and hosting options change. Check the official documentation before choosing a tool.

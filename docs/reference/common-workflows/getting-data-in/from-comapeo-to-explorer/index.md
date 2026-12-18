@@ -154,3 +154,7 @@ Once saved, your new map and gallery views will be visible to users who access t
 ✅ **You’ve completed the full workflow!**
 
 Your CoMapeo data now flows automatically from CoMapeo → Windmill → PostgreSQL → Explorer, ready for visualization and analysis.
+
+:::note Changing categories or fields while collecting
+CoMapeo field `tagKey`s and category IDs become warehouse columns and values that Explorer views depend on. Before you change a category set on a project that is already collecting data, see [Update live forms without breaking existing data](/reference/common-workflows/update-live-forms/).
+:::

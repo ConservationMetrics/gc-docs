@@ -26,6 +26,7 @@ For detailed information about using CoMapeo, visit the [official CoMapeo docume
 ## Category Collections
 
 * For ready-to-use category collections, see [Category Collections](./templates.md).
+* For changing the categories or fields of a project that is already collecting data, see [Update live forms without breaking existing data](/reference/common-workflows/update-live-forms/).
 
 ## Tracks
 

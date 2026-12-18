@@ -162,3 +162,7 @@ For step-by-step instructions, see the [official Apache Superset documentation](
 ✅ **You’ve completed the full workflow!**
   
 Your survey data now flows automatically from KoboToolbox → Windmill → PostgreSQL → Superset, ready for visualization and analysis.
+
+:::note Changing a form that is already live
+Form field names become warehouse columns that Superset datasets and charts depend on. Before you rename, delete, or change the type of a question on a collecting form, see [Update live forms without breaking existing data](/reference/common-workflows/update-live-forms/).
+:::

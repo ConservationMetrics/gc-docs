@@ -22,6 +22,8 @@ E.g., moving a question into a group later will create a new column in exports r
 - If changes are unavoidable, document them and plan for data consolidation.
 :::
 
+If a change is needed after deployment, see [Update live forms without breaking existing data](/reference/common-workflows/update-live-forms/) for what each kind of edit does to existing submissions and downstream charts.
+
 ### Understand How Form Builder Edits Affect Data
 
 In the KoboToolbox form builder, even small edits (e.g., renaming a question) create new columns in the dataset.

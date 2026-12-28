@@ -13,6 +13,12 @@ In Guardian Connector, your data can be stored in two forms: as a **table** in t
 
 ## I want to...
 
+### 📝 Collect data
+
+| Task | Start with | Also consider |
+| --- | --- | --- |
+| 🧾 Plan and update a live form | [Update live forms without breaking existing data](/reference/common-workflows/update-live-forms/) — prepare for change and make cosmetic, additive, breaking, or redesign edits in KoboToolbox and CoMapeo | [Survey Design Best Practices](/reference/core-integrations/kobotoolbox/survey-design/) for design mechanics and [Compare field data collection apps](/reference/common-workflows/compare-field-data-collection-apps/) for choosing a tool |
+
 ### 📥 Get data in
 
 Uploading a file is a manual step: doing it again, whether one-off or recurrent, takes manual work each time. Connecting a data source sets up a scheduled sync, so the warehouse is updated as the source changes.

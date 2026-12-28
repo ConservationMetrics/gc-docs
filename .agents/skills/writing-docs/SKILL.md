@@ -30,6 +30,16 @@ The house style is best learned from examples, not rules. Before drafting, read 
 - **Common closing sections:** `## Related documentation` for gc-docs links and `## 📚 Further reading` for external sources.
 - **Sentence-level:** short paragraphs, plain words, bold for key terms on first use and for UI labels, and concrete examples ("a guardian program might log useful plant locations…").
 
+## Additional notes on language and terminology
+
+- **Use precise technical language.** Describe what actually happens to data and which system or component performs the operation. Avoid vague expressions such as data "reaching," "flowing into," or "landing in" the warehouse when the intended meaning is that a connector retrieves data and writes or updates records in a database table.
+- **Use consistent terminology.** Distinguish between records (rows), fields, columns, values, datasets, and tables. Use established Guardian Connector terminology and the terminology of integrated tools where appropriate. Avoid substituting synonyms for variety when they have different technical meanings.
+- **Write in connected, complete sentences.** Avoid sequences of short, punctuated sentences intended to create emphasis or dramatic effect. Explain related ideas together and make their relationships explicit.
+- **Use descriptive headings and bullet lead-ins.** Describe the subject or recommended practice directly. Avoid slogans, rhetorical devices, and overly condensed phrases such as "Name for data, not for display," "Close the period cleanly," or "Pilot on a clone."
+- **Avoid unnecessary metaphors and invented terminology.** Prefer established concepts over phrases such as "the change ladder," "the data contract," or "breaking the chain," unless these terms have a specific, established technical meaning in the context.
+- **Use measured, descriptive language.** Explain consequences, conditions, and limitations without dramatizing them. Avoid sweeping claims, artificial contrasts, rhetorical flourishes, and persuasive language.
+- **Keep recommendations proportional.** Distinguish between technical requirements, recommended practices, and optional approaches. Avoid absolute instructions such as "never" or "always" unless the underlying technical behavior or risk warrants them.
+
 ## Mechanics
 
 The repo rules in `AGENTS.md` apply: front matter with `sidebar_position` and persona `tags`, images in `static/img/<section>/<page>/` referenced by absolute path, root-relative internal links, and a passing `pnpm build`.
@@ -38,6 +48,8 @@ For a new folder of pages, add a `_category_.json` (copy a sibling's). For a mul
 
 ## Before finishing
 
+- Review technical descriptions for precision. Is it clear which component performs an operation, what happens to the data, and under what conditions?
+- Review the prose for unnecessary metaphors, slogans, fragmented sentences, rhetorical contrasts, and vague technical language. Replace these with direct, descriptive explanations.
 - Re-read the draft beside the exemplar you chose: does it sound like the same team wrote it?
 - Check every internal link target exists, and run `pnpm build`.
 - List anything you assumed or could not verify (feature claims, version-specific behavior, screenshots still needed) in your reply to the user, rather than stating it as fact in the page.

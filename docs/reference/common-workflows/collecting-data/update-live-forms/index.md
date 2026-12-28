@@ -6,71 +6,70 @@ tags: [itu-3, opu, tsp]
 
 # Update live forms without breaking existing data
 
-Most changes to a data collection form are best made before collection begins: pilot it, test it on the channels the team will actually use, and fix what you find. That is the goal. It is not always what happens. Requirements shift, or a mistake only turns up once submissions are already coming in.
+Ideally, most changes to a data collection form are made before data collection begins. Pilot the form, test it using the channels the team will actually use, and address any issues that arise. However, in practice, requirements may change, mistakes may only become apparent once submissions are already coming in, or teams may simply not have taken the time to thoroughly test the form beforehand.
 
-This page covers what keeps already-collected data, and the structures built on it, safe. It starts with the rule that applies to any tool, then applies it in [KoboToolbox](/reference/core-integrations/kobotoolbox/) and [CoMapeo](/reference/core-integrations/comapeo/), using [Superset](/reference/gc-toolkit/superset/) charts as a running example of a downstream tool.
+This page covers what keeps already-collected data, and the data structures built on it, safe. It starts with the rule that applies to any tool, then applies it in [KoboToolbox](/reference/core-integrations/kobotoolbox/) and [CoMapeo](/reference/core-integrations/comapeo/), using [Superset](/reference/gc-toolkit/superset/) charts as a running example of how this data is analyzed in a downstream tool.
 
-Whether old and new records should stay separate or be combined is also a governance decision. The [Data Sharing Protocols guide](/guides/data-sovereignty/guide-data-sovereignty-and-protocols/) covers the community side of that.
 
 ## 🧱 The contract: names, types, and meaning
 
-When field data reaches [the warehouse](/reference/gc-toolkit/#warehouse-and-file-storage), each answer ends up in a **column**. The column name comes from the form field's **name**, not its on-screen label: a KoboToolbox question's name, or a CoMapeo field's `tagKey`. The column's **type and meaning** are what its values represent — a measurement in a given unit, a choice value meaning "river", an observation category.
+When field data is written to [the warehouse](/reference/gc-toolkit/#warehouse-and-file-storage), each submission or observation is stored as a **record** (row), with its individual field values stored in **columns**. Column names are derived from the field's internal **name**, rather than its displayed label: a KoboToolbox question name or a CoMapeo field's tag key.
 
-Once a field holds data, that pair is the contract. A lot of things depend on it:
+Once data has been collected, these column names may be referenced by several downstream tools and outputs:
 
 - The warehouse table itself
 - Superset datasets, charts, and dashboards built on the table
 - GC Explorer views, filters, and map categories
 - QGIS layers and projects, exports, scripts, and finished reports or documents
 
-That dependence multiplies. One field can feed several Superset charts, a dashboard, an Explorer view, and a published report at the same time. Break it and you may see the effects in all of them, so check where a field is used before you change it.
+A single column may be referenced by several of these at the same time. Changing a field name or its data structure can therefore have cascading effects across multiple applications and workflows. Before making changes to a form, check where the corresponding data is being used.
 
-Two kinds of edits are easy to confuse:
+Two kinds of edits have different implications for existing records:
 
-- **Changing a label or help text** changes what people read in the form, not the column name or the values stored under it. It is safe when the name and the meaning of the values stay the same.
-- **Changing a name, a type, or a meaning** changes the contract. A renamed field starts a new column while older rows stay in the old one. A type or meaning change under the same name puts different kinds of values into one column: [ODK Central](https://docs.getodk.org/central-forms/#updating-forms-to-a-new-version) forbids changing a published field's type except to `text`, and [KoboToolbox](https://support.kobotoolbox.org/deploy_form_new_project.html#implications-for-data-structure) warns that it creates inconsistent data and can break reports.
+- **Changing a label or help text** changes what users see in the form without affecting the column name or the values stored in it. This is generally safe, provided the field name and the meaning of its values remain unchanged.
+- **Changing a field name, type, or meaning** affects the structure or interpretation of the data. Renaming a field creates a new column, while values from earlier records remain in the original column. Changing a field's type or meaning without changing its name can result in inconsistent values within the same column. [ODK Central](https://docs.getodk.org/central-forms/#updating-forms-to-a-new-version) prohibits changing a published field's type except to `text`, and [KoboToolbox](https://support.kobotoolbox.org/deploy_form_new_project.html#implications-for-data-structure) warns that such changes can introduce inconsistencies and break existing reports.
 
 :::important Guardian Connector stores columns as text
-The KoboToolbox and CoMapeo connectors add warehouse columns as `TEXT`. A type or meaning change will usually produce no database error; it simply leaves values that look alike to the database but no longer mean the same thing. Check whether the data still means the same, not just whether the sync ran.
+The KoboToolbox and CoMapeo connectors create warehouse columns using the `TEXT` data type. Consequently, changing a field's type or meaning may not produce a database or synchronization error, even when values across records are no longer consistent or comparable. A successful synchronization does not guarantee data consistency.
 :::
 
-**Rule of thumb:** once a field holds data, keep its name and the meaning of its values fixed. Add a new field instead of repurposing an old one.
+**Rule of thumb:** Once data has been collected for a field, preserve its name, type, and meaning. If new requirements arise, consider adding a new field rather than repurposing an existing one.
 
-## 🛠️ Before deployment: plan for change
+## 🛠️ Before data collection: plan for change
 
-A few habits at design time make later changes much cheaper:
+A few practices during form design can make subsequent changes easier to manage:
 
-- **Name for data, not for display.** Choose stable field names — lowercase with underscores is the convention in our [Survey Design Best Practices](/reference/core-integrations/kobotoolbox/survey-design/). In CoMapeo, treat category IDs and field `tagKey`s as permanent. Labels, translations, icons, and colors are for people; names and IDs are for the data.
-- **Never reuse a retired name for a new meaning.** Add a new name or choice code instead.
-- **Plan for additive change.** Keep existing choice codes and their meanings, and add a new code rather than editing an old one. New questions, fields, and categories are the easiest changes to absorb later.
-- **Pilot on a clone.** Test the form in a copy or draft with test submissions, on the exact channels people will use (KoboCollect and web forms, if both). [KoboToolbox's deployment guidance](https://support.kobotoolbox.org/deploy_form_new_project.html#best-practices-for-deploying-forms) recommends testing the preview, the live form, and the mobile app before staff begin collecting.
-- **Keep a schema log.** Save each deployed XLSForm or `.comapeocat` file with its date, and record what changed and why. Guardian Connector also keeps a copy of the form definition in [File Browser](/reference/gc-toolkit/filebrowser/) (`dataset_metadata.json` for KoboToolbox; `presets.json` and `fields.json` for CoMapeo), but a short human log is quicker to read when something goes wrong.
-- **Agree how devices will get the next version.** Decide the cutover before it is needed: downloading a new form version in KoboCollect, refreshing a web form, or exchanging project data in CoMapeo. People working offline keep using the version they already have until they update.
-- **Give each site or record a stable ID from day one.** For example `site_id` or `household_id`. If a later phase needs a new form, that ID is what lets the new table join back to the old one; see [Redesign](#redesign) below.
+- **Use consistent and stable field names.** Follow the naming conventions in our [Survey Design Best Practices](/reference/core-integrations/kobotoolbox/survey-design/), using lowercase letters and underscores. In CoMapeo, treat category IDs and field `tagKey`s as permanent identifiers. Labels, translations, icons, and colors can be updated independently of these identifiers.
+- **Avoid reusing retired names.** If a field or choice is no longer used, do not reuse its name or code for a different purpose.
+- **Plan for additions.** Preserve existing choice codes and their meanings when introducing new options. Adding new questions, fields, and categories generally has fewer implications for existing records than modifying them.
+- **Pilot and test the form.** Use a separate copy or draft to collect test records through the same channels that the team will use in the field. [KoboToolbox's guidance](https://support.kobotoolbox.org/deploy_form_new_project.html#best-practices-for-deploying-forms) recommends testing the form preview, live web form, and mobile app before data collection begins.
+- **Maintain a record of form changes.** Save each published XLSForm or `.comapeocat` file with its date, and keep a short log documenting what changed and why. Guardian Connector also stores a copy of the form definition in [File Browser](/reference/gc-toolkit/filebrowser/) (`dataset_metadata.json` for KoboToolbox; `presets.json` and `fields.json` for CoMapeo).
+- **Plan how updated forms will reach field teams.** Establish a process for distributing updated forms, whether by downloading a new version in KoboCollect, refreshing a web form, or exchanging project data in CoMapeo. Account for teams working offline who may continue collecting data using an earlier version.
+- **Establish stable identifiers.** Where records relate to entities that will be revisited over time, such as monitoring sites or households, establish unique identifiers from the outset (e.g. `site_id` or `household_id`). These allow records from different forms or phases of data collection to be linked later; see [Redesign](#redesign) below.
 
-## 🗓️ When to change: cycles and cutovers
+## 🗓️ When to make changes: data collection cycles
 
-Timing is a separate decision from what changes. Before collection starts, agree whether it is continuous or runs in rounds or seasons, and set start and end dates. Planned changes default to the boundary between cycles.
+Before data collection begins, establish whether collection will be continuous or organized into defined periods, such as survey rounds or monitoring seasons. Where possible, schedule planned form changes between these periods.
 
-When a change comes up, ask two questions: is the current form actively producing wrong or unusable data, and can the change wait until the cycle ends?
+When a change becomes necessary, consider whether the existing form is producing incorrect or unusable data and whether the change can wait until the current collection period ends.
 
-- **If it can wait**, batch the change into the next cycle. If the next cycle is a substantial redesign, start it as a new form or project, as described under [Redesign](#redesign). Additive changes can often go in earlier without disturbing the cycle.
-- **If it cannot wait**, additive changes can usually go live mid-cycle. Breaking changes need a deliberate cutover: treat the data before and after as separate periods rather than changing a type or option meaning in place mid-cycle.
-- **If a cutover is unavoidable**, pick a date or moment, tell collectors, redeploy or re-import, and make sure devices update. Record the switch date in your schema log. People working offline keep submitting with the old version until they update, so some submissions may straddle the cutover.
-- **Close the period cleanly.** Stop collection in the old form or category set at the cutover and leave old data untouched. Link old and new periods through a stable site or record ID so they can be joined later.
+- **If the change can wait**, incorporate it into the next collection period. If substantial changes are planned, consider creating a new form or project, as described under [Redesign](#redesign).
+- **If the change cannot wait**, consider its implications for existing and subsequent records. Adding new fields or choices can generally be accommodated during an active collection period. Changes that affect the structure or meaning of existing data may require treating records collected before and after the change as separate datasets or collection periods.
+- **Coordinate the transition.** Establish a date for introducing the updated form, communicate it to field teams, and ensure that devices receive the new version. Document the transition date in your form change log. Teams working offline may continue submitting records using an earlier version, resulting in some overlap between versions.
+- **Preserve historical records.** Where a new form or project is introduced, conclude data collection using the previous one and retain its existing records. Use stable identifiers to link records across collection periods where applicable.
 
-The change ladder below describes what each kind of change does to data.
+The following section describes the implications of different types of form changes for existing data.
 
-## 🪜 Changing a live form: the change ladder
+## 🪜 Types of changes to an active form
 
-Changes fall into four levels by what they do to already-collected rows. Lower rungs are routine; higher rungs need a plan and a check of what relies on the field.
+Form changes can be classified into four types according to their implications for existing records and the applications that use them. Cosmetic and additive changes generally require little intervention, while breaking changes and substantial redesigns require more planning.
 
-| Level | Examples | What happens to existing rows | What a Superset chart or Explorer view sees |
+| Type of change | Examples | Impact on existing records | Impact on downstream applications |
 | --- | --- | --- | --- |
-| **Cosmetic** | label, help text, translation, icon, or color | nothing changes; names and values stay the same | display labels may update; data unchanged |
-| **Additive** | new optional question or field, new valid choice code, new category | rows stay as they are; the new field is empty for them | existing charts keep working; the new column appears when you add it |
-| **Breaking** | renaming a question or field, moving into or out of a group, changing type or meaning, deleting or retiring a field or category | old values stay in the old column; new values go to a new column, or mix in the same column | charts tied to the old column stop updating or mix meanings; views and filters may break |
-| **Redesign** | new form, category set, or project for a new phase | untouched in the old dataset; the new dataset starts separately | old charts keep working; combine old and new through a stable ID |
+| **Cosmetic** | Updating labels, help text, translations, icons, or colors | Field names and stored values remain unchanged. | Data remains unchanged; display labels may need updating. |
+| **Additive** | Adding questions, fields, choice codes, or categories | Existing records remain unchanged, with no values for newly added fields. | Existing charts and views generally continue working. New fields can be incorporated as needed. |
+| **Breaking** | Renaming fields, reorganizing groups, changing field types or meanings, or removing fields or categories | Historical values may remain in separate columns, or values with different meanings may coexist in the same column. | Charts, views, and filters may become incomplete, inaccurate, or stop working. |
+| **Redesign** | Introducing a new form, category set, or project for a new phase of data collection | Historical records are preserved in the original dataset, with new records collected separately. | Existing visualizations can be retained. Additional work may be required to combine datasets and report across collection periods. |
 
 ### Cosmetic changes
 
@@ -96,7 +95,8 @@ Most tools do not delete the stored answers, but they stop presenting them the s
 
 - In XLSForm-based tools, a field's identity includes its name and its parent group or repeat. ODK Central's documentation puts it simply: *"Renaming a field is the same as removing a field and then adding a new one."* The [ODK Forum](https://forum.getodk.org/t/backend-consequences-of-modifying-odk-collect-forms/56772) adds that changing which group or repeat a field sits in is like deleting the original field and adding a new one.
 - KoboToolbox's [table of deployed-form changes](https://support.kobotoolbox.org/deploy_form_new_project.html#implications-for-data-structure) lists the same effects: a new question name or a new group creates a new column; changing type under the same name mixes values and can break reports; removing choices leaves old answers without labels; deleted questions and choices lose their labels when exporting.
-- In Guardian Connector, the KoboToolbox connector adds newly seen columns and keeps the old ones. Old rows stay under the old column; new submissions fill the new one.
+- In Guardian Connector, the KoboToolbox connector adds newly encountered columns, retains existing columns, and continues updating existing records as well as inserting new ones.
+- 
 
 The safest general route is **add the new field, keep the old one**:
 
@@ -115,17 +115,15 @@ Old Superset charts, Explorer views, and exports remain valid for the earlier pe
 
 For CoMapeo, a new project is the clean option for a redesign. Importing a different category set into an existing project replaces the project's categories, whereas a new project starts with fresh category IDs and its own observation and track tables. Keep a stable site ID field in both projects if you want to join them later.
 
-Whether the old and new periods should be combined or kept separate is for the community and project team to decide. The [Data Sharing Protocols guide](/guides/data-sovereignty/guide-data-sovereignty-and-protocols/) is a place to record that choice.
-
 ## 🧰 In practice: KoboToolbox
 
 KoboToolbox forms are XLSForm definitions built in the Form Builder or uploaded as a spreadsheet. A change does not reach collectors until you **redeploy**. After that, KoboCollect users must download the new version — manually or on a schedule in the app's form update settings — and web form users see a banner asking them to refresh.
 
 [Survey Design Best Practices](/reference/core-integrations/kobotoolbox/survey-design/) covers naming and structure before launch; this section is about what to do once submissions exist. ODK and ArcGIS Survey123 also use XLSForm and behave closely on field names; see [Compare field data collection apps](/reference/common-workflows/compare-field-data-collection-apps/) for how the tools differ.
 
-**What Guardian Connector sees:** The [KoboToolbox connector](/reference/gc-toolkit/gc-scripts-hub/connectors/kobotoolbox/) writes one table with one row per submission. Each question's name becomes a column; a question inside a group carries the group name in its column name, and repeat groups are spread across numbered columns. On later runs the connector updates edited submissions, adds new columns when it sees new fields, and keeps the old ones.
+**What Guardian Connector writes:** The [KoboToolbox connector](/reference/gc-toolkit/gc-scripts-hub/connectors/kobotoolbox/) writes one table with one row per submission. Each question's name becomes a column; a question inside a group carries the group name in its column name, and repeat groups are spread across numbered columns. On later runs the connector updates edited submissions, adds new columns when it receives new fields, and keeps the old ones.
 
-### A Kobo example
+### A KoboToolbox example
 
 A team is halfway through a dry-season water survey. Their form asks a select question `water_source` with the choices `river`, `well`, and `spring`, and a Superset chart counts submissions by `water_source`.
 
@@ -148,7 +146,7 @@ Editing old submissions also changes with a redeploy. Adding a required question
 
 CoMapeo does not have deployed form versions the way KoboToolbox does. A project uses a **category set** — its categories (presets) and the fields attached to each category — and collects observations and tracks with it. A Coordinator changes the category set by importing a `.comapeocat` file through **Coordinator Tools → Project Categories**; category sets are part of project data and reach teammates when they Exchange. A device that has not exchanged yet keeps using the category set it has.
 
-Inside an observation, each field answer is stored as a tag keyed by the field's `tagKey`, and the observation is linked to its category by its ID/tags. The [CoMapeo connector](/reference/gc-toolkit/gc-scripts-hub/connectors/comapeo/) in Guardian Connector flattens those tags into columns and derives `category`, `color`, and `category_icon` from the project's current presets. It also saves `presets.json` and `fields.json` in [File Browser](/reference/gc-toolkit/filebrowser/).
+Inside an observation, each field answer is stored as a tag keyed by the field's "tag key" (`tagKey`), and the observation is linked to its category by its ID. The [CoMapeo connector](/reference/gc-toolkit/gc-scripts-hub/connectors/comapeo/) in Guardian Connector flattens those tags into columns.
 
 The official CoMapeo docs cover [changing a category set](https://docs.comapeo.app/docs/changing-categories-set), [building a custom category set](https://docs.comapeo.app/docs/creating-a-custom-categories-set), and [editing observations](https://docs.comapeo.app/docs/editing-observations-and-tracks).
 
@@ -175,7 +173,7 @@ Because CoMapeo spreads category sets through Exchange, choose a cutover moment 
 
 ## 🚑 If a breaking change is already live
 
-If a rename, type change, or category-set replacement has already gone out, the data is usually not gone — it is just split or relabelled. Work in this order:
+If a rename, type change, or category-set replacement has already gone out, the data is usually not gone — it is just split or relabeled. Work in this order:
 
 1. **Pause and make a copy.** Do not rename or delete anything else. Download the current submissions or export the warehouse table before making further changes.
 2. **Reconstruct what happened.** Use your schema log and the form-definition copies in File Browser (`dataset_metadata.json` for KoboToolbox; `presets.json` and `fields.json` for CoMapeo) to list old and new field names or `tagKey`s, their meanings, and the date of the switch.

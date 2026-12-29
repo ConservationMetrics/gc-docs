@@ -4,6 +4,9 @@ slug: /
 ---
 
 import LastRevisedDate from '@site/src/components/LastRevisedDate';
+import HomeContours from '@site/src/components/HomeContours';
+
+<HomeContours />
 
 # Guardian Connector Documentation
 

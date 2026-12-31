@@ -19,7 +19,7 @@ Right now that record usually lives in nothing but the observers' memory — inf
 ```mermaid
 flowchart TD
     A["🛰️ GC Explorer alerts<br/>→ planned sites<br/>(briefing guide)"] --> B["🥾 Monitoring field trip<br/>sites visited on foot"]
-    B --> C["📲 Locus Map<br/>track + waypoints recorded"]
+    B --> C["📲 GPS device or smartphone app<br/>track + waypoints recorded"]
     C --> D["📁 GPX files gathered<br/>in the field trip folder"]
     D --> E["🌐 Browser tools<br/>distance · elevation · pace"]
     D --> F["🗺️ QGIS<br/>did the track reach<br/>the planned sites?"]
@@ -31,7 +31,9 @@ flowchart TD
 
 </div>
 
-This guide is for the same people as the briefing guide — monitoring leads who are comfortable with QGIS and GC Explorer. Everything works with any tool that records standard GPX tracks.
+This guide is for the same people as the briefing guide — monitoring leads who are comfortable with QGIS and GC Explorer. 
+
+Everything works with any tool that records standard GPX tracks (i.e. Garmin handheld, CoMapeo, Locus Map, etc.)
 
 ## Step 1: While out — record so the track is usable later
 
